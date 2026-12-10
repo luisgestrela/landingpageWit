@@ -1,7 +1,7 @@
 {
  "page": "C:\\Users\\Luis Gustavo\\Desktop\\WITHUB\\wit-landingpage\\index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-10T17:05:54.028Z",
+ "at": "2026-12-10T19:37:14.654Z",
  "out": "C:\\Users\\Luis Gustavo\\Desktop\\WITHUB\\wit-landingpage\\.taste-skill\\gate\\consistency",
  "widths": [
   {
@@ -14,21 +14,31 @@
     {
      "check": "no-visual",
      "sev": "FAIL",
+     "sel": "section#mercado",
+     "text": "Projetos bons somem depois da feira",
+     "msg": "pictures, effects and mocks cover 12% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 1,
+     "crop": "1440-10-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
      "sel": "section#diferencial",
      "text": "Nenhuma alternativa reúne tudo isso. O WitHub fr",
      "msg": "no picture, effect or mock in this section; a feature section needs a visual",
      "stop": 7,
-     "crop": "1440-15-no-visual.jpg",
+     "crop": "1440-20-no-visual.jpg",
      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
     },
     {
      "check": "card-layout",
      "sev": "FAIL",
      "sel": "section#equipe > div.wrap > div.grid",
-     "text": "Back-end do WitHub Luis Gustavo Dantas Estrela E",
+     "text": "BACK-END DO WITHUB Luis Gustavo Dantas Estrela E",
      "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
      "stop": 8,
-     "crop": "1440-17-card-layout.jpg",
+     "crop": "1440-22-card-layout.jpg",
      "fix": "a card layout at most twice on a page: build the other sections another way"
     },
     {
@@ -39,7 +49,7 @@
      "msg": "the picture publicar.jpg has loaded but stays at opacity 0.00 once the page is scrolled through, still 1.1 s after it is brought to the middle of the screen: its frame shows only its ground (a reveal that never fires) (inside a held section or scroll scene, whose motion --quick does not check)",
      "fix": "show the picture at rest: reveal it with a threshold the frame can reach (0.1-0.2), or not at all",
      "stop": 5,
-     "crop": "1440-11-empty-visual.jpg"
+     "crop": "1440-17-empty-visual.jpg"
     },
     {
      "check": "empty-visual",
@@ -49,14 +59,14 @@
      "msg": "the picture indicadores.jpg has loaded but stays at opacity 0.00 once the page is scrolled through, still 1.1 s after it is brought to the middle of the screen: its frame shows only its ground (a reveal that never fires) (inside a held section or scroll scene, whose motion --quick does not check)",
      "fix": "show the picture at rest: reveal it with a threshold the frame can reach (0.1-0.2), or not at all",
      "stop": 5,
-     "crop": "1440-12-empty-visual.jpg"
+     "crop": "1440-18-empty-visual.jpg"
     },
     {
      "check": "placeholder",
      "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
      "text": "Acessar o WitHub",
-     "msg": "5 links go to a stand-in address (https://withub.example/)",
+     "msg": "4 links go to a stand-in address (https://withub.example/)",
      "fix": "put in the real address, domain and number before the page ships",
      "stop": 0,
      "crop": "1440-01-placeholder.jpg"
@@ -65,20 +75,20 @@
      "check": "scroll-reveal",
      "sev": "WARN",
      "sel": "section#como-funciona",
-     "text": "Como o WitHub funciona, em três etapas 1. O estu",
+     "text": "COMO FUNCIONA Como o WitHub funciona, em três et",
      "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
      "stop": 4,
-     "crop": "1440-09-scroll-reveal.jpg",
+     "crop": "1440-15-scroll-reveal.jpg",
      "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
     },
     {
      "check": "pinned",
      "sev": "WARN",
      "sel": "section#como-funciona > div.wrap.mo-pc__grid",
-     "text": "Como o WitHub funciona, em três etapas 1. O estu",
+     "text": "COMO FUNCIONA Como o WitHub funciona, em três et",
      "stop": 11,
      "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
-     "crop": "1440-18-pinned.jpg",
+     "crop": "1440-23-pinned.jpg",
      "fix": "let the section scroll with the page"
     },
     {
@@ -88,37 +98,67 @@
      "text": "Como o WitHub funciona, em três etapas",
      "msg": "a section over 1.5 screens long with no link or button in it",
      "stop": 4,
-     "crop": "1440-10-cta.jpg",
+     "crop": "1440-16-cta.jpg",
      "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
     },
     {
      "check": "copy-buttons",
      "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
      "text": "Acessar o WitHub",
-     "msg": "\"Acessar o WitHub\" does not start with a verb (book, buy, try, start, get, see...)",
+     "msg": "\"Acessar o WitHub\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Ver como funciona\")",
      "stop": 0,
      "crop": "1440-02-copy-buttons.jpg",
      "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
     },
     {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.hero-text > div.hero__c > span.hero-badge > b",
+     "text": "INTEGRA 2026",
+     "msg": "centred text 88px left of the middle of its box (628px against 716px)",
+     "stop": 0,
+     "crop": "1440-03-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
      "check": "section-gaps",
      "sev": "WARN",
-     "sel": "section#como-funciona / section#objetivos",
+     "sel": "main#top > section.hero.hero--centred / section#mercado",
      "text": "",
-     "stop": 5,
-     "msg": "uneven space at the edge of a band: 179px outside its edge, 115px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "1440-13-section-gaps.jpg",
+     "stop": 1,
+     "msg": "181px between these sections, -36% against the median 284px",
+     "crop": "1440-11-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "hole",
+     "sev": "WARN",
+     "sel": "section#mercado > div.wrap.grid > div.mkt-cards.span-6 > div.mkt-card.mkt-card--y",
+     "text": "63% dos empregadores apontam a lacuna de competê",
+     "msg": "an empty band 184px tall across the card (31% of its height), with content above and below it",
+     "stop": 1,
+     "crop": "1440-12-hole.jpg",
+     "fix": "close the empty space: move the content together, or give the space the visual it lacks"
+    },
+    {
+     "check": "hole",
+     "sev": "WARN",
+     "sel": "section#mercado > div.wrap.grid > div.mkt-cards.span-6 > div.mkt-card.mkt-card--g",
+     "text": "81% pretendem priorizar a experiência demonstrad",
+     "msg": "an empty band 184px tall across the card (31% of its height), with content above and below it",
+     "stop": 1,
+     "crop": "1440-13-hole.jpg",
+     "fix": "close the empty space: move the content together, or give the space the visual it lacks"
     },
     {
      "check": "links",
      "sev": "WARN",
-     "sel": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.nav__link",
      "text": "Contato",
      "msg": "\"Contato\" goes to #contact, in the footer",
      "stop": 0,
-     "crop": "1440-03-links.jpg",
+     "crop": "1440-04-links.jpg",
      "fix": "point every link at a real section, page or file"
     },
     {
@@ -128,17 +168,17 @@
      "text": "indicadores.jpg",
      "stop": 6,
      "msg": "6 photographs in more than one look: lightness from 0.49 to 0.93; saturation from 0.10 to 0.54; warm and cool photographs mixed (b* -7 to +7); the odd one out is indicadores.jpg",
-     "crop": "1440-14-photo-set.jpg",
+     "crop": "1440-19-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
     },
     {
      "check": "nav-labels",
      "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > a.nav__logo",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo",
      "text": "WitHub",
-     "msg": "\"WitHub\" opens a section headed \"Portfólio validado do estudante\"",
+     "msg": "\"WitHub\" opens a section headed \"Projetos estudantis que viram prova de competência\"",
      "stop": 0,
-     "crop": "1440-04-nav-labels.jpg",
+     "crop": "1440-05-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
     },
     {
@@ -148,63 +188,28 @@
      "text": "Plataforma",
      "msg": "\"Plataforma\" opens a section headed \"O projeto ganha página, licença e aval do docente\"",
      "stop": 0,
-     "crop": "1440-05-nav-labels.jpg",
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1)",
-     "text": "PublicarO estudante cadastra o projeto",
-     "msg": "\"PublicarO estudante cadastra o projeto\" opens a section headed \"Como o WitHub funciona, em três etapas\"",
-     "stop": null,
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2)",
-     "text": "ValidarO docente confirma a autoria",
-     "msg": "\"ValidarO docente confirma a autoria\" opens a section headed \"Como o WitHub funciona, em três etapas\"",
-     "stop": null,
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(3)",
-     "text": "EncontrarRecrutadores buscam por área",
-     "msg": "\"EncontrarRecrutadores buscam por área\" opens a section headed \"Como o WitHub funciona, em três etapas\"",
-     "stop": null,
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1)",
-     "text": "MercadoDados do WEF 2025",
-     "msg": "\"MercadoDados do WEF 2025\" opens a section headed \"Projetos bons somem depois da feira\"",
-     "stop": null,
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link",
-     "text": "Contato",
-     "msg": "\"Contato\" opens a section headed \"Acesse o WitHub e publique seu projeto\"",
-     "stop": 0,
      "crop": "1440-06-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
     },
     {
      "check": "nav-labels",
      "sev": "WARN",
-     "sel": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1)",
-     "text": "PublicarO estudante cadastra o",
-     "msg": "3 entries of one menu go to the same place (#como-funciona): \"PublicarO estudante cadastra o\", \"ValidarO docente confirma a au\", \"EncontrarRecrutadores buscam p\"",
-     "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
-     "stop": null
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.nav__link",
+     "text": "Contato",
+     "msg": "\"Contato\" opens a section headed \"Acesse o WitHub e publique seu projeto\"",
+     "stop": 0,
+     "crop": "1440-07-nav-labels.jpg",
+     "fix": "name each nav link after the heading of the section it opens"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
+     "text": "Acessar o WitHub",
+     "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: \"Acessar o WitHub\")",
+     "stop": 0,
+     "crop": "1440-08-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
     },
     {
      "check": "copy-length",
@@ -213,33 +218,33 @@
      "text": "Nenhuma alternativa reúne tudo isso. O WitHub fr",
      "msg": "a section heading of 16 words on 4 lines at 48px: a paragraph set in display type",
      "stop": 7,
-     "crop": "1440-16-copy-length.jpg",
+     "crop": "1440-21-copy-length.jpg",
      "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it"
     },
     {
      "check": "nav-current",
      "sev": "WARN",
-     "sel": "header.nav",
+     "sel": "header.nav.nav--centre",
      "text": "",
      "stop": 1,
-     "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
-     "crop": "1440-08-nav-current.jpg",
+     "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+     "crop": "1440-14-nav-current.jpg",
      "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
     },
     {
-     "check": "visual-caption",
+     "check": "button-contrast",
      "sev": "WARN",
-     "sel": "div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-qr > span",
-     "text": "Verificar",
-     "msg": "a muted 13px line of 1 row sits 9px under the drawing (svg): it reads as a caption: \"Verificar\"; no caption or description under any image, render or visual (house rule)",
+     "sel": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary",
+     "text": "Ver como funciona",
      "stop": 0,
-     "crop": "1440-07-visual-caption.jpg",
-     "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line"
+     "msg": "the button \"Ver como funciona\" (#e9eaec) stands only 1.06:1 off the ground around it: it reads as part of the ground, or as switched off",
+     "crop": "1440-09-button-contrast.jpg",
+     "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink"
     },
     {
      "check": "skip-link",
      "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > a.skip-link:nth-of-type(1)",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > a.skip-link:nth-of-type(1)",
      "text": "Pular para o conteúdo",
      "msg": "the first Tab stop is \"Pular para o conteúdo\", not a skip link: a keyboard user tabs through the whole nav on every visit",
      "stop": null,
@@ -248,22 +253,41 @@
     {
      "check": "action-repeat",
      "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2)",
      "text": "acessar o withub",
      "stop": 13,
      "msg": "\"acessar o withub\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-19-action-repeat.jpg",
+     "crop": "1440-24-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
+    },
+    {
+     "check": "one-heading",
+     "sev": "FAIL",
+     "sel": "h2#mercado-h",
+     "text": "Projetos bons somem depois da feira",
+     "msg": "headings of two sections show whole on one screen at 7 of 145 scroll positions (4.8%; at scroll 300, 350, 400, 1200px), here with \"3avaliações\": at most 3% on a desktop (SR-5)",
+     "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+     "rule": "SR-5 T2",
+     "crop": "1440-rhythm-01-one-heading.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.wrap > div.hero-text > div.wl-stage > div.wl-win",
+     "text": "",
+     "msg": "a box over half the container wide runs 360-1080px, not on the container's lines at 80-1360px (SR-6)",
+     "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+     "rule": "SR-6 T6-right-edges",
+     "crop": "1440-rhythm-02-container-edges.jpg"
     },
     {
      "check": "container-edges",
      "sev": "WARN",
      "sel": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1)",
      "text": "1. O estudante publica Cadastra o projet",
-     "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"2. O docente valida Confirma a a\", \"3. O recrutador encontra Busca p\") (it is in a scroll scene: told as a WARN) (SR-6)",
+     "msg": "5 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"2. O docente valida Confirma a a\", \"3. O recrutador encontra Busca p\", \"Mercado\") (it is in a scroll scene: told as a WARN) (SR-6)",
      "fix": "start the text on the container's left, or on the one split line every split shares",
-     "rule": "SR-6 T3-left-lines",
-     "crop": "1440-rhythm-01-container-edges.jpg"
+     "rule": "SR-6 T3-left-lines"
     }
    ],
    "glAsked": 0
@@ -271,49 +295,59 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 12,
+   "screens": 13,
    "held": 0,
    "errors": [],
    "findings": [
     {
      "check": "no-visual",
      "sev": "FAIL",
+     "sel": "section#mercado",
+     "text": "Projetos bons somem depois da feira",
+     "msg": "pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 1,
+     "crop": "390-06-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
      "sel": "section#diferencial",
      "text": "Nenhuma alternativa reúne tudo isso. O WitHub fr",
      "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-     "stop": 8,
-     "crop": "390-12-no-visual.jpg",
+     "stop": 9,
+     "crop": "390-13-no-visual.jpg",
      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
     },
     {
      "check": "card-layout",
      "sev": "FAIL",
      "sel": "section#equipe > div.wrap > div.grid",
-     "text": "Back-end do WitHub Luis Gustavo Dantas Estrela E",
+     "text": "BACK-END DO WITHUB Luis Gustavo Dantas Estrela E",
      "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
-     "stop": 9,
-     "crop": "390-13-card-layout.jpg",
+     "stop": 10,
+     "crop": "390-14-card-layout.jpg",
      "fix": "a card layout at most twice on a page: build the other sections another way"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#objetivos / section#diferencial",
+     "text": "",
+     "stop": 8,
+     "msg": "256px between these sections, +79% against the median 143px",
+     "crop": "390-12-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "nav",
      "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
      "text": "",
      "stop": 0,
      "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
      "fix": "start the nav's first item and end its last on the content's two edges",
      "crop": "390-01-nav.jpg"
-    },
-    {
-     "check": "cut-text",
-     "sev": "WARN",
-     "sel": "div.at-rise.to-edge > div.ui.cert > dl > dd:nth-of-type(3)",
-     "text": "Engineering (STEAM)",
-     "msg": "cut 6px at the bottom by the overflow of section#mercado > div.wrap.grid > div.frame.frame--split: a fragment run out through its panel's edge",
-     "stop": 2,
-     "crop": "390-06-cut-text.jpg",
-     "fix": "give the text room: no overflow clipping a line, no line past its box"
     },
     {
      "check": "cta",
@@ -322,68 +356,68 @@
      "text": "Como o WitHub funciona, em três etapas",
      "msg": "a section over 1.5 screens long with no link or button in it",
      "stop": 4,
-     "crop": "390-07-cta.jpg",
+     "crop": "390-08-cta.jpg",
      "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
     },
     {
-     "check": "section-gaps",
+     "check": "cta",
      "sev": "WARN",
-     "sel": "section#como-funciona / section#objetivos",
-     "text": "",
-     "stop": 5,
-     "msg": "uneven space at the edge of a band: 48px outside its edge, 93px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "390-09-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
+     "sel": "section#objetivos",
+     "text": "Nosso objetivo: valorizar o projeto estudantil n",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 7,
+     "crop": "390-10-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
     },
     {
-     "check": "section-gaps",
+     "check": "centre-axis",
      "sev": "WARN",
-     "sel": "section#objetivos / section#diferencial",
-     "text": "",
-     "stop": 7,
-     "msg": "uneven space at the edge of a band: 93px outside its edge, 48px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "390-10-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
+     "sel": "div.hero-text > div.hero__c > span.hero-badge > b",
+     "text": "INTEGRA 2026",
+     "msg": "centred text 88px left of the middle of its box (103px against 191px)",
+     "stop": 0,
+     "crop": "390-02-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
     },
     {
      "check": "section-gaps",
      "sev": "WARN",
      "sel": "section#equipe / footer#contact",
      "text": "",
-     "stop": 10,
+     "stop": 11,
      "msg": "uneven space at the edge of a band: 50px outside its edge, 93px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "390-15-section-gaps.jpg",
+     "crop": "390-16-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "proximity",
      "sev": "WARN",
      "sel": "section#equipe > div.wrap > div.grid",
-     "text": "Back-end do WitHub Luis Gustavo Dantas Estrela E",
+     "text": "BACK-END DO WITHUB Luis Gustavo Dantas Estrela E",
      "msg": "the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below",
      "fix": "set the gap between rows at twice the gap between a picture and its caption or more",
-     "stop": 9,
-     "crop": "390-14-proximity.jpg"
-    },
-    {
-     "check": "proximity",
-     "sev": "WARN",
-     "sel": "section#mercado > div.wrap.grid > div.frame.frame--split",
-     "text": "Projetos bons somem depois da feira Os projetos ",
-     "msg": "stacked at this width, the visual starts 14px under the text and buttons above it (\"Projetos bons somem depois da \"): it reads glued to them",
-     "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
-     "stop": 1,
-     "crop": "390-05-proximity.jpg"
+     "stop": 10,
+     "crop": "390-15-proximity.jpg"
     },
     {
      "check": "photo-set",
      "sev": "WARN",
-     "sel": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > img",
-     "text": "indicadores.jpg",
+     "sel": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual > img",
+     "text": "publicar.jpg",
      "stop": 4,
-     "msg": "6 photographs in more than one look: lightness from 0.49 to 0.93; saturation from 0.10 to 0.55; warm and cool photographs mixed (b* -7 to +6); the odd one out is indicadores.jpg",
-     "crop": "390-08-photo-set.jpg",
+     "msg": "5 photographs in more than one look: lightness from 0.50 to 0.92; saturation from 0.11 to 0.45; warm and cool photographs mixed (b* -7 to +7); the odd one out is publicar.jpg",
+     "crop": "390-09-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
+     "text": "Acessar o WitHub",
+     "msg": "its label sits 18px off-centre (13px of room at the left, 31px at the right)",
+     "stop": 0,
+     "crop": "390-03-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
     },
     {
      "check": "photo-repeat",
@@ -396,33 +430,33 @@
      "crop": "390-11-photo-repeat.jpg"
     },
     {
-     "check": "visual-caption",
+     "check": "button-contrast",
      "sev": "WARN",
-     "sel": "div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-lic > code",
-     "text": "WH-2026-GS4AJC",
-     "msg": "a muted 13px line of 1 row sits 11px under the picture publicar.jpg: it reads as a caption: \"WH-2026-GS4AJC\"; no caption or description under any image, render or visual (house rule)",
+     "sel": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary",
+     "text": "Ver como funciona",
      "stop": 0,
-     "crop": "390-02-visual-caption.jpg",
-     "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line"
+     "msg": "the button \"Ver como funciona\" (#e9eaec) stands only 1.20:1 off the ground around it: it reads as part of the ground, or as switched off",
+     "crop": "390-04-button-contrast.jpg",
+     "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink"
+    },
+    {
+     "check": "grounds",
+     "sev": "WARN",
+     "sel": "section#mercado > div.wrap.grid > div.mkt-cards.span-6 > div.mkt-card.mkt-card--y",
+     "text": "63% dos empregadores apontam a lacuna de",
+     "msg": "4 flat grounds across the page (#ffffff section x7, #ffe6a0 band, #cdf3cf band, #0c1c26 footer): three at most (the base, a surface, an inverse)",
+     "stop": 1,
+     "crop": "390-07-grounds.jpg",
+     "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them"
     },
     {
      "check": "visual-caption",
      "sev": "WARN",
-     "sel": "div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-lic > b",
-     "text": "Licença do projeto",
-     "msg": "a muted 13px line of 1 row sits 0px under the picture validar.jpg: it reads as a caption: \"Licença do projeto\"; no caption or description under any image, render or visual (house rule)",
+     "sel": "div.hero-text > div.wl-stage > div.wl-f.wl-f--ok > span",
+     "text": "Tempo médio de resposta",
+     "msg": "a muted 14px line of 1 row sits 16px under the picture validar.jpg: it reads as a caption: \"Tempo médio de resposta\"; no caption or description under any image, render or visual (house rule)",
      "stop": 0,
-     "crop": "390-03-visual-caption.jpg",
-     "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line"
-    },
-    {
-     "check": "visual-caption",
-     "sev": "WARN",
-     "sel": "div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-lic > code",
-     "text": "WH-2026-GS4AJC",
-     "msg": "a muted 13px line of 1 row sits 11px under the picture indicadores.jpg: it reads as a caption: \"WH-2026-GS4AJC\"; no caption or description under any image, render or visual (house rule)",
-     "stop": 0,
-     "crop": "390-04-visual-caption.jpg",
+     "crop": "390-05-visual-caption.jpg",
      "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line"
     }
    ],
@@ -463,8 +497,8 @@
   "findings": []
  },
  "counts": {
-  "FAIL": 4,
-  "WARN": 37
+  "FAIL": 9,
+  "WARN": 35
  },
  "checks": {
   "assets": "PASS",
@@ -487,7 +521,7 @@
   "collide": "PASS",
   "tap-size": "PASS",
   "row-gap": "PASS",
-  "cut-text": "WARN",
+  "cut-text": "PASS",
   "fold-cut": "PASS",
   "marquee": "PASS",
   "scroll-linked": "not checked",
@@ -525,15 +559,15 @@
   "off-grid": "PASS",
   "col-edge": "PASS",
   "right-edge": "PASS",
-  "centre-axis": "PASS",
+  "centre-axis": "WARN",
   "tilt": "PASS",
   "contrast": "PASS",
   "text-contrast": "PASS",
   "body-size": "PASS",
   "busy-ground": "PASS",
-  "section-gaps": "WARN",
+  "section-gaps": "FAIL",
   "proximity": "WARN",
-  "hole": "PASS",
+  "hole": "WARN",
   "links": "WARN",
   "forms": "not checked",
   "photo-upscale": "PASS",
@@ -543,7 +577,7 @@
   "nav-labels": "WARN",
   "link-styles": "PASS",
   "heading-align": "PASS",
-  "label-centre": "PASS",
+  "label-centre": "WARN",
   "fake-button": "PASS",
   "stranded-action": "PASS",
   "orphan": "PASS",
@@ -556,9 +590,9 @@
   "nav-current": "WARN",
   "progress-bar": "PASS",
   "photo-repeat": "WARN",
-  "button-contrast": "PASS",
+  "button-contrast": "WARN",
   "photo-print": "PASS",
-  "grounds": "PASS",
+  "grounds": "WARN",
   "split-align": "PASS",
   "fact-agree": "PASS",
   "fold-action": "PASS",
@@ -583,8 +617,8 @@
   "section-height": "PASS",
   "section-air": "PASS",
   "one-section": "PASS",
-  "one-heading": "PASS",
-  "container-edges": "WARN",
+  "one-heading": "FAIL",
+  "container-edges": "FAIL",
   "row-lines": "PASS",
   "split-pair": "PASS",
   "motion-layer": "PASS",

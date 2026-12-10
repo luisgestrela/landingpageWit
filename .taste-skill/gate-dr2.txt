@@ -1,0 +1,18 @@
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: 3 FAIL open
+  FAIL one-heading      h2#mercado-h "Projetos bons somem depois da feira"  [1440]
+       headings of two sections show whole on one screen at 7 of 145 scroll positions (4.8%; at scroll 300, 350, 400, 1200px), here with "3avaliações": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL section-gaps     section#objetivos / section#diferencial  [390]
+       402px between these sections, +181% against the median 143px
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL neighbour        #como-funciona section.section "Como funciona Como o WitHub func"  [390]
+       framed, 15px of #objetivos section.section "Nosso objetivo: valorizar o proj" shows
+       fix: keep the next section's heading and picture out of this screen
+  WAIVED no-visual section#mercado "Projetos bons somem depois da feira": The section's visual is the two WEF figures drawn as pastel data cards with their charts (half the container); the client's reference design puts the data in such cards.
+  WAIVED no-visual section#diferencial "Nenhuma alternativa reúne tudo isso. O W": Comparison table from the team's benchmarking (sections.md allows one table section without a picture); its head row carries the real GitHub, LinkedIn and WitHub marks.
+  WAIVED card-layout section#equipe > div.wrap > div.grid "BACK-END DO WITHUB Luis Gustavo Dantas E": people-row recipe: the four real team portraits the brief gives, one tile each; no other section repeats this layout.
+  WAIVED container-edges div.wrap > div.hero-text > div.wl-stage > div.wl-win: The client's Dribbble reference centres the product window between floating cards; the stage itself spans the container lines.
+  31 WARN (not blocking), first: empty-visual section#como-funciona > div.wrap.mo-pc__; empty-visual section#como-funciona > div.wrap.mo-pc__; placeholder header.nav.nav--centre > div.wrap.nav__b; scroll-reveal section#como-funciona "COMO FUNCIONA Com; pinned section#como-funciona > div.wrap.mo-pc__
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 3 (round 2 of 3)

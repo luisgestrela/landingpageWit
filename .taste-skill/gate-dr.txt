@@ -1,0 +1,24 @@
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: 5 FAIL open
+  FAIL sparse           #mercado section.section "Mercado Projetos bons somem depo"  [1440]
+       its content fills 48% of its screen; merge it or give it its visual (0.55 is the aim)
+       fix: fill the section or make it a screen shorter
+  FAIL neighbour        #como-funciona section.section "Como funciona Como o WitHub func"  [390]
+       framed, 15px of #objetivos section.section "Nosso objetivo: valorizar o proj" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL neighbour        #objetivos section.section "Nosso objetivo: valorizar o proj"  [390]
+       framed, 165px of #diferencial section.section "Nenhuma alternativa reúne tudo i" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL hero-fold        section.hero.hero--centred section.hero.hero--centred "INTEGRA 2026Feito no SENAI CIMAT"  [390]
+       ends at y 849, past the fold (844): 1.01 screens tall
+       fix: the hero fills the first screen alone, its button inside it
+  FAIL hero-maxchars    section.hero.hero--centred section.hero.hero--centred "INTEGRA 2026Feito no SENAI CIMAT"  [390]
+       with a 50-character h1 (heroes.json maxChars): ends at y 849, past the fold (844): 1.01 screens tall
+       fix: shorten the h1 or give the hero room for the longest headline
+  WAIVED no-visual section#diferencial "Nenhuma alternativa reúne tudo isso. O W": Comparison table from the team's benchmarking (sections.md allows one table section without a picture); its head row carries the real GitHub, LinkedIn and WitHub marks.
+  WAIVED card-layout section#equipe > div.wrap > div.grid "BACK-END DO WITHUB Luis Gustavo Dantas E": people-row recipe: the four real team portraits the brief gives, one tile each; no other section repeats this layout.
+  WAIVED container-edges div.wrap > div.hero-text > div.wl-stage > div.wl-win: The client's Dribbble reference centres the product window between floating cards; the stage itself spans the container lines.
+  WAIVED no-visual section#mercado "Projetos bons somem depois da feira": The section's visual is the two WEF figures drawn as pastel data cards with their charts (half the container); the client's reference design puts the data in such cards.
+  31 WARN (not blocking), first: empty-visual section#como-funciona > div.wrap.mo-pc__; empty-visual section#como-funciona > div.wrap.mo-pc__; placeholder header.nav.nav--centre > div.wrap.nav__b; scroll-reveal section#como-funciona "COMO FUNCIONA Com; pinned section#como-funciona > div.wrap.mo-pc__
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 5 (round 1 of 3)

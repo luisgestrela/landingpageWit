@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion="" class="m-enter mo-js m-enter-done mo-safe" data-mode="light" style="--g-kl: 0.666; --g-k: 0.666; --g-kp: 0.220; --g-kd: 0.792;" data-tone="light" data-moments-ready="1" data-ready="1"><head>
+<html lang="pt-BR" data-type="software" data-radius="round" data-ground="sky" data-buttons="pill" data-motion="" class="m-enter mo-js m-enter-done mo-safe" data-mode="light" style="--g-kl: 1.000; --g-k: 1.000; --g-kp: 0.735; --g-kd: 1.000;" data-tone="light" data-moments-ready="1" data-ready="1"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WitHub: portfólio de projetos estudantis com autoria validada</title>
@@ -10,7 +10,7 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
-<meta name="theme-color" content="#f5f8fb">
+<meta name="theme-color" content="#ffffff">
 <!-- <link rel="canonical" href="https://[domínio do WitHub]/"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -26,16 +26,21 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #f5f8fb; --p-surface: #e8eef3; --p-ink: #05324d; --p-muted: #4a6378;
-  --p-accent: #0b6e99; --p-accent-ink: #f5f8fb; --p-action: #0b6e99; --p-action-ink: #f5f8fb;
-  --p-inv-bg: #05324d; --p-inv-surface: #183e58; --p-inv-ink: #f5f8fb; --p-inv-muted: #9daebb;
-  --p-inv-accent: #f5f8fb; --p-inv-accent-ink: #05324d; --p-inv-action: #f5f8fb; --p-inv-action-ink: #05324d;
+  --p-bg: #ffffff; --p-surface: #f3f5f6; --p-ink: #0c1c26; --p-muted: #3f505c;
+  --p-accent: #0b6e99; --p-accent-ink: #ffffff; --p-action: #0c1c26; --p-action-ink: #ffffff;
+  --p-inv-bg: #0c1c26; --p-inv-surface: #172a36; --p-inv-ink: #f6f8f9; --p-inv-muted: #a3b2bb;
+  --p-inv-accent: #f6f8f9; --p-inv-accent-ink: #0c1c26; --p-inv-action: #f6f8f9; --p-inv-action-ink: #0c1c26;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-text: "Inter", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  /* the pastel set of the floating cards: green, yellow, sky, rose (no violet) */
+  --pa-green: #cdf3cf; --pa-green-ink: #0f4a25;
+  --pa-yellow: #ffe6a0; --pa-yellow-ink: #553a00;
+  --pa-sky: #d4e7f7; --pa-sky-ink: #083d59;
+  --pa-rose: #fbd3e3; --pa-rose-ink: #64183a;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -45,199 +50,176 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 <style>
-/* logo: the client's W mark */
+/* ---------- shared ---------- */
 .nav__logo img { width: 28px; height: 28px; display: block; }
-@media (max-width: 379px) { .nav .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .footer .nav__logo img { width: 44px; height: 44px; }
+@media (max-width: 379px) { .nav .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+p.eyebrow, .section-head p.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 var(--s-4); padding: 7px 14px; border-radius: 99px; background: var(--p-surface); font: 500 13px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--p-ink); }
+p.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent); }
+.pa-card { border-radius: 22px; box-shadow: 0 1px 2px rgb(12 28 38 / .06), 0 24px 48px -28px rgb(12 28 38 / .35); }
 
-/* hero collage: the client's own screens and live pieces of the WitHub UI, sized in % of the collage */
-.ly-collage { container-type: inline-size; }
-.ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(5 50 77 / .1), 0 22px 48px -22px rgb(5 50 77 / .45); background: #fff; }
-.ly-collage .ly-piece > img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-.pc-lic { color: #05324d; padding: 3.2cqw 3.6cqw; display: grid; gap: 1.4cqw; font: 400 max(13px, 1.9cqw)/1.35 "Inter", sans-serif; }
-.pc-lic b { font: 600 max(13px, 2.2cqw)/1.2 "Inter", sans-serif; display: flex; align-items: center; gap: 1.2cqw; }
-.pc-lic b::before { content: ""; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #1f8a5b; box-shadow: inset 0 0 0 .5cqw #d9f2e5; }
-.pc-lic code { font: 500 max(13px, 2.8cqw)/1 "IBM Plex Mono", monospace; letter-spacing: .02em; }
-.pc-lic small { color: #4a6378; font-size: max(13px, 1.7cqw); }
-.pc-qr { padding: 2.4cqw; display: grid; gap: 1.4cqw; justify-items: center; font: 500 max(13px, 1.7cqw)/1.2 "Inter", sans-serif; color: #4a6378; }
-.pc-qr svg { width: 100%; height: auto; display: block; }
-.pc-tags { padding: 2.6cqw 3cqw; display: grid; gap: 1.6cqw; font: 500 max(13px, 1.8cqw)/1.2 "Inter", sans-serif; color: #05324d; }
-.pc-tags div { display: flex; flex-wrap: wrap; gap: 1cqw; }
-.pc-tags div span { font-weight: 400; color: #4a6378; display: inline-flex; align-items: center; gap: .8cqw; }
-.pc-tags div span::before { content: ""; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; border: 1px solid #9daebb; }
-.pc-tags div span.on { color: #1f6f4e; font-weight: 600; }
-.pc-tags div span.on::before { background: #1f8a5b; border-color: #1f8a5b; }
-.pc-tags small { color: #4a6378; font-weight: 400; }
-.pc-who { padding: 2.4cqw 3cqw; display: flex; align-items: center; gap: 2cqw; font: 400 max(13px, 1.8cqw)/1.3 "Inter", sans-serif; color: #05324d; }
-.pc-who > span { min-width: 0; display: grid; gap: .4cqw; }
-.pc-who b, .pc-who small { white-space: normal; overflow-wrap: anywhere; }
-.ly-collage .pc-who > img { width: 7cqw; height: 7cqw; border-radius: 50%; object-fit: cover; flex: none; }
-.pc-who b { display: block; font-weight: 600; }
-.pc-who small { color: #4a6378; font-size: max(13px, 1.6cqw); }
-@media (max-width: 639px) { .pc-tags small, .pc-lic small { display: none; } }
+/* ---------- hero: centred words, the real screen on arcs, pastel cards floating round it ---------- */
+.hero--centred { isolation: isolate; overflow: clip; }
+.hero--centred h1 { max-width: 20ch; font-size: clamp(38px, 4vw, 58px); line-height: 1.02; }
+.hero--centred .hero__lead { max-width: 60ch; }
+.hero--centred .hero__c { gap: var(--s-3); }
+.hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 99px; border: 1px solid #e3e8eb; font: 500 14px/1 var(--font-text); color: var(--p-ink); }
+.hero-badge b { background: var(--p-ink); color: #fff; border-radius: 99px; padding: 6px 10px; font: 500 12px/1 var(--font-mono); letter-spacing: .03em; }
+.wl-stage { position: relative; flex: 1 1 0; min-height: 240px; margin-top: var(--s-5); }
+.wl-stage::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -55%; width: min(1100px, 100%); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 41%, rgb(12 28 38 / .07) 41.2%, transparent 41.6%),
+    radial-gradient(circle, transparent 31%, rgb(12 28 38 / .06) 31.2%, transparent 31.6%),
+    radial-gradient(circle at 50% 50%, #fff1c4 0%, #e3f1fb 34%, transparent 62%); }
+.wl-win { position: absolute; left: 50%; top: 0; bottom: 0; width: min(720px, 62%); transform: translateX(-50%); border-radius: 20px 20px 0 0; overflow: hidden; background: #fff; border: 1px solid #e3e8eb; border-bottom: 0; box-shadow: 0 40px 80px -40px rgb(12 28 38 / .45);
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.wl-win__bar { display: flex; gap: 7px; padding: 12px 16px; border-bottom: 1px solid #edf1f3; background: #fbfcfc; }
+.wl-win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #dde3e7; }
+.wl-win img { display: block; width: 100%; height: auto; }
+.wl-f { position: absolute; z-index: 2; font: 400 14px/1.3 var(--font-text); }
+.wl-f--shot { left: 4%; top: 4%; width: 17%; padding: 10px; background: var(--pa-sky); }
+.wl-f--shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 0; border-radius: 14px; }
+.wl-f--shot span { display: inline-block; margin-top: 8px; font: 500 12px/1 var(--font-mono); color: var(--pa-sky-ink); }
+.wl-f--chip { left: 14%; top: 46%; padding: 8px 14px; border-radius: 99px; background: var(--pa-rose); color: var(--pa-rose-ink); font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.wl-f--chip svg { width: 16px; height: 16px; }
+.wl-f--stat { left: 3%; top: 60%; width: 21%; padding: 16px 18px; background: var(--pa-yellow); color: var(--pa-yellow-ink); display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: end; }
+.wl-f--stat svg { width: 46px; height: 34px; grid-row: span 2; }
+.wl-f--stat small { font-size: 12px; }
+.wl-f--stat b { font: 500 32px/1 var(--font-display); letter-spacing: -0.03em; }
+.wl-f--ok { right: 3%; top: 6%; width: 21%; padding: 18px 20px; background: var(--pa-green); color: var(--pa-green-ink); display: grid; gap: 6px; }
+.wl-f--ok b { font: 500 40px/1 var(--font-display); letter-spacing: -0.04em; }
+.wl-f--ok b small { font: 500 15px/1 var(--font-text); letter-spacing: 0; margin-left: 4px; }
+.wl-f--ok em { justify-self: start; font-style: normal; background: #fff; border-radius: 99px; padding: 5px 10px; font: 600 12px/1 var(--font-mono); }
+.wl-f--lic { right: 5%; top: 58%; width: 19%; padding: 12px; background: #fff; display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+.wl-f--lic svg { width: 56px; height: 56px; }
+.wl-f--lic code { display: block; font: 500 13px/1.2 var(--font-mono); color: var(--p-ink); }
+.wl-f--lic small { color: var(--p-muted); font-size: 12px; }
+.wl-strip { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); padding-top: var(--s-4); border-top: 1px solid #edf1f3; position: relative; z-index: 2; background: var(--p-bg); }
+.wl-strip span { font: 500 clamp(17px, 1.6vw, 24px)/1 var(--font-display); letter-spacing: -0.02em; color: #5d6d77; }
+.wl-strip span:nth-child(2n) { font-family: var(--font-mono); font-size: clamp(14px, 1.2vw, 18px); letter-spacing: .02em; }
+@media (max-width: 1023px) { .wl-f--shot, .wl-f--chip { display: none; } .wl-f--stat { width: 30%; } .wl-f--ok, .wl-f--lic { width: 28%; } .wl-win { width: 76%; } }
+@media (max-width: 639px) {
+  .wl-win { width: 100%; }
+  .wl-f--stat, .wl-f--lic { display: none; }
+  .wl-f--ok { right: 8px; top: auto; bottom: 16px; width: auto; padding: 12px 14px; }
+  .wl-f--ok b { font-size: 28px; }
+  .wl-strip { flex-wrap: wrap; justify-content: center; gap: 10px 18px; }
+}
 
-/* mercado: the two figures from the WEF report */
-#mercado .t-lead { margin-top: var(--s-5); }
-.mkt-figs { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
-.mkt-figs > div { display: grid; gap: var(--s-2); }
-.mkt-figs .t-stat { margin: 0; color: var(--accent); }
-.mkt-figs .t-small { margin: 0; max-width: 46ch; }
+/* ---------- mercado ---------- */
+.mkt-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+.mkt-card { padding: 28px; display: grid; align-content: space-between; gap: 28px; min-height: 460px; }
+.mkt-card--y { background: var(--pa-yellow); color: var(--pa-yellow-ink); }
+.mkt-card--g { background: var(--pa-green); color: var(--pa-green-ink); }
+.mkt-card svg { width: 100%; height: 200px; display: block; }
+.mkt-card .t-stat { font-size: clamp(34px, 3.4vw, 52px); line-height: .95; letter-spacing: -0.045em; margin: 0; color: inherit; }
+.mkt-card p { margin: 0; }
 .mkt-src { margin-top: var(--s-5); }
+#mercado .t-lead { margin-top: var(--s-5); }
+@media (max-width: 639px) { .mkt-cards { grid-template-columns: 1fr; } .mkt-card { min-height: 0; } .mkt-card svg { height: 80px; } }
 
-/* the certificate inside the split frame (a live piece of the WitHub UI) */
-.cert { align-content: start; height: auto !important; width: 100%; background: #fff; color: #05324d; border-radius: 14px; border: 1px solid #d5e0e8; padding: 28px; display: grid; gap: 18px; font: 400 15px/1.45 "Inter", sans-serif; }
-.cert__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.cert__head span { font: 600 15px/1.2 "Inter", sans-serif; display: flex; align-items: center; gap: 8px; }
-.cert__head span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #1f8a5b; box-shadow: inset 0 0 0 3px #d9f2e5; }
-.cert__head em { font: 500 13px/1 "IBM Plex Mono", monospace; font-style: normal; background: #e6f5ee; color: #1f6f4e; padding: 6px 10px; border-radius: 99px; }
-.cert .cert__title { margin: 0; font: 500 24px/1.15 "Space Grotesk", sans-serif; letter-spacing: -0.02em; }
-.cert dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
-.cert dt { color: #4a6378; } .cert dd { margin: 0; }
-.cert__foot { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; padding-top: 18px; border-top: 1px solid #e3ebf1; }
-.cert__foot code { font: 500 17px/1 "IBM Plex Mono", monospace; display: block; margin-bottom: 6px; }
-.cert__foot small { color: #4a6378; font-size: 13px; }
-
-/* app-frame: the client's own screen in its browser window */
-.app-shot { margin-top: var(--s-7); border: 1px solid #d5e0e8; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgb(5 50 77 / .35); display: grid; grid-template-rows: auto minmax(0, 1fr); }
-.app-shot__bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #e3ebf1; background: #f7fafc; }
-.app-shot__bar i { width: 11px; height: 11px; border-radius: 50%; background: #d5e0e8; }
-.app-shot__bar span { margin-left: 12px; font: 400 13px/1 "IBM Plex Mono", monospace; color: #4a6378; background: #fff; border: 1px solid #e3ebf1; border-radius: 99px; padding: 6px 14px; }
+/* ---------- plataforma: the real screen with two pastel notes over it ---------- */
+.app-stage { position: relative; margin-top: var(--s-7); }
+.app-shot { border: 1px solid #e3e8eb; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -48px rgb(12 28 38 / .45); display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.app-shot__bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #edf1f3; background: #fbfcfc; }
+.app-shot__bar i { width: 10px; height: 10px; border-radius: 50%; background: #dde3e7; }
 .app-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; display: block; }
+.app-note { position: absolute; z-index: 2; padding: 12px 16px; font: 600 14px/1.2 var(--font-text); display: flex; align-items: center; gap: 10px; }
+.app-note--a { left: 24px; bottom: 18%; background: var(--pa-green); color: var(--pa-green-ink); }
+.app-note--b { right: 24px; top: 22%; background: var(--pa-yellow); color: var(--pa-yellow-ink); }
+.app-note i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+@media (max-width: 767px) { .app-note { display: none; } }
 
-/* pinned-chapters: the search step is drawn as live UI */
+/* ---------- como funciona (pinned-chapters) ---------- */
+.mo-pc__visuals.frame { border-radius: 24px; background: var(--pa-sky); }
 .mo-pc__visual { background: #fff; }
 .mo-pc__visual > img { object-position: 0 0; }
-.find { width: 100%; height: 100%; background: #f5f8fb; padding: 28px; display: grid; align-content: start; gap: 16px; font: 400 15px/1.4 "Inter", sans-serif; color: #05324d; }
+.find { width: 100%; height: 100%; background: #f6f9fb; padding: 28px; display: grid; align-content: start; gap: 16px; font: 400 15px/1.4 var(--font-text); color: var(--p-ink); }
 @media (max-width: 639px) { .find { padding: 16px; gap: 12px; } .find__row { padding: 12px; } }
-.find__q { background: #fff; border: 1px solid #d5e0e8; border-radius: 12px; padding: 14px 16px; display: flex; gap: 10px; align-items: center; }
+.find__q { background: #fff; border: 1px solid #dfe6ea; border-radius: 99px; padding: 14px 18px; display: flex; gap: 10px; align-items: center; }
 .find__q svg { width: 16px; height: 16px; flex: none; }
-.find__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.find__chips { gap: 16px; }
-.find__chips span { font-size: 13px; color: #4a6378; display: inline-flex; align-items: center; gap: 6px; }
-.find__chips span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; border: 1px solid #9daebb; }
-.find__chips span.on { color: #05324d; font-weight: 600; }
-.find__chips span.on::before { background: #05324d; border-color: #05324d; }
-.find__row { background: #fff; border: 1px solid #e3ebf1; border-radius: 12px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.find__chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.find__chips span { font-size: 13px; color: var(--p-muted); display: inline-flex; align-items: center; gap: 6px; }
+.find__chips span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; border: 1px solid #9aa9b2; }
+.find__chips span.on { color: var(--p-ink); font-weight: 600; }
+.find__chips span.on::before { background: var(--p-ink); border-color: var(--p-ink); }
+.find__row { background: #fff; border: 1px solid #e6ecef; border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
 .find__row b { font-weight: 600; }
-.find__row small { color: #4a6378; font-size: 13px; grid-column: 1; }
-.find__row em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 500 12px/1 "IBM Plex Mono", monospace; font-style: normal; background: #e6f5ee; color: #1f6f4e; padding: 6px 10px; border-radius: 99px; }
+.find__row small { color: var(--p-muted); font-size: 13px; grid-column: 1; }
+.find__row em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 500 12px/1 var(--font-mono); font-style: normal; background: var(--pa-green); color: var(--pa-green-ink); padding: 6px 10px; border-radius: 99px; }
 
-/* objetivos: the audience rows */
-.aud { margin-top: var(--s-6); }
-.rows .rows__name small { display: block; font-weight: 400; color: var(--ink); font-size: var(--t-small); margin-top: 4px; }
+/* ---------- objetivos: the four audiences as pastel tiles beside the institution panel ---------- */
+.aud { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: var(--s-6); padding: 0; list-style: none; }
+.aud li { border-radius: 20px; padding: 18px 20px; display: grid; gap: 6px; }
+.aud__ic { width: 28px; height: 28px; margin-bottom: 6px; }
+.aud li b { font: 500 20px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.aud li span { font-size: 15px; line-height: 1.4; }
+.aud li:nth-child(1) { background: var(--pa-sky); color: var(--pa-sky-ink); }
+.aud li:nth-child(2) { background: var(--pa-green); color: var(--pa-green-ink); }
+.aud li:nth-child(3) { background: var(--pa-yellow); color: var(--pa-yellow-ink); }
+.aud li:nth-child(4) { background: var(--pa-rose); color: var(--pa-rose-ink); }
 #objetivos .t-lead { margin-top: var(--s-5); }
+#objetivos .frame { border-radius: 24px; border: 1px solid #e3e8eb; }
+@media (max-width: 639px) { .aud { grid-template-columns: 1fr; } }
 
-/* comparison table (comparison-table recipe): five columns on the grid */
+/* ---------- diferencial ---------- */
 .cmp { margin-top: var(--s-7); }
 .cmp__row { display: grid; grid-template-columns: minmax(0, 4fr) repeat(4, minmax(0, 2fr)); gap: var(--gutter); align-items: center; min-height: 52px; }
-.cmp__row > * { border-bottom: 1px solid rgb(5 50 77 / .14); align-self: stretch; display: flex; align-items: center; gap: 8px; }
-.cmp .ic-svg { width: 20px; height: 20px; flex: none; }
-.cmp .is-us .ic-svg { color: #1f8a5b; }
-.cmp .no .ic-svg { color: #9daebb; }
-.cmp__row--head span { display: flex; align-items: center; gap: 10px; }
-.cmp__row--head .ic { width: 28px; height: 28px; }
-.cmp__row > * { padding: 12px 0; }
+.cmp__row > * { border-bottom: 1px solid #e6ecef; align-self: stretch; display: flex; align-items: center; gap: 8px; padding: 12px 0; }
+.cmp__row--head { font: 500 15px/1.2 var(--font-text); color: var(--p-muted); }
 .cmp__row--head img { width: 28px; height: 28px; object-fit: contain; }
-.cmp__row--head { font: 500 var(--t-small, 15px)/1.2 var(--font-text); color: var(--muted); }
-.cmp__row--head .is-us { color: var(--accent); font-weight: 600; }
-.cmp__row [role="cell"].is-us { font-weight: 600; color: var(--ink); }
-.cmp__row .no { color: var(--muted); }
+.cmp__row--head .is-us { color: var(--pa-green-ink); font-weight: 600; }
+.cmp__row [role="cell"].is-us { font-weight: 600; color: var(--pa-green-ink); }
+.cmp__row > .is-us { background: var(--pa-green); padding-left: 16px; margin-left: -16px; border-bottom-color: rgb(20 90 46 / .12); }
+.cmp__row--head > .is-us { border-radius: 18px 18px 0 0; }
+.cmp__row:last-child > .is-us { border-radius: 0 0 18px 18px; }
+.cmp__row .no { color: var(--p-muted); }
+.cmp .ic-svg { width: 20px; height: 20px; flex: none; }
+.cmp .no .ic-svg { color: #a6b3bb; }
 .cmp-src { margin-top: var(--s-5); }
 @media (max-width: 767px) {
-  .cmp__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid rgb(5 50 77 / .14); }
-  .cmp__row > * { border-bottom: 0; min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
-  .cmp__row > * { padding: 0; }
+  .cmp__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid #e6ecef; }
+  .cmp__row > * { border-bottom: 0; padding: 0; min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+  .cmp__row > .is-us { background: none; margin: 0; padding: 0; }
   .cmp__row > [role="rowheader"] { grid-column: 1 / -1; font-weight: 600; margin-bottom: 4px; }
   .cmp__row--head { display: none; }
-  .cmp__row [role="cell"]::before { content: attr(data-col) ": "; color: var(--muted); font-weight: 400; }
+  .cmp__row [role="cell"]::before { content: attr(data-col) ": "; color: var(--p-muted); font-weight: 400; }
 }
 
-/* equipe */
+/* ---------- equipe: each portrait on its own pastel ---------- */
+.team .tile__media { aspect-ratio: 1 / 1; border-radius: 24px; }
+.team .tile:nth-child(1) .tile__media { background: var(--pa-sky); }
+.team .tile:nth-child(2) .tile__media { background: var(--pa-green); }
+.team .tile:nth-child(3) .tile__media { background: var(--pa-yellow); }
+.team .tile:nth-child(4) .tile__media { background: var(--pa-rose); }
 .team .tile__media img { object-position: 50% 30%; }
-.team .tile p { margin: 0; }
-.team .tile__media { aspect-ratio: 1 / 1; }
-.team .tile h3 { color: var(--accent); }
-.team .person-name { font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
-.team .tile .t-small { color: var(--ink); }
-
-/* ===== UX pass: identity from the pitch (numbered mono labels), atmosphere, emphasis ===== */
-p.eyebrow, .section-head p.eyebrow { font: 500 13px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s-4); display: flex; align-items: center; gap: 10px; }
-p.eyebrow::after { content: ""; width: 24px; height: 2px; background: currentColor; border-radius: 2px; opacity: .5; }
-.ground-inverse p.eyebrow { color: #7cc4e4; }
-
-/* hero: a quiet dot grid and a blue glow behind the collage, fading out before the edges */
-.hero--triptych { position: relative; isolation: isolate; overflow-x: clip; }
-.hero--triptych::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(rgb(11 110 153 / .18) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 52% 52%, #000 30%, transparent 75%);
-          mask-image: radial-gradient(ellipse 55% 60% at 52% 52%, #000 30%, transparent 75%); }
-.hero--triptych::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: min(720px, 100%); height: 520px; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgb(43 168 216 / .16), transparent); filter: blur(8px); }
-.hero--triptych h1 em { font-style: normal; color: var(--accent); }
-
-/* mercado: the two figures as the section's loudest type */
-.mkt-figs .t-stat { font-size: var(--t-h2, 48px); line-height: .95; letter-spacing: -0.04em; }
-.mkt-figs > div { padding-left: var(--s-5); border-left: 2px solid rgb(11 110 153 / .25); }
-
-/* diferencial: the WitHub column carried by a tinted lane */
-.cmp__row > .is-us { background: rgb(11 110 153 / .07); padding-left: 12px; margin-left: -12px; }
-.cmp__row--head > .is-us { border-radius: 10px 10px 0 0; }
-.cmp__row:last-child > .is-us { border-radius: 0 0 10px 10px; }
-@media (max-width: 767px) { .cmp__row > .is-us { background: none; padding: 0; margin: 0; } }
-
-/* equipe: institution tag in the pitch's mono, photo lifts gently */
-.team .uni { display: block; width: fit-content; justify-self: start; align-self: start; margin-top: var(--s-3); font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: rgb(11 110 153 / .08); padding: 7px 10px; border-radius: 99px; }
-@media (hover: hover) and (pointer: fine) {
-  .team .tile__media > img { transition: transform 600ms var(--ease, ease); }
-  .team .tile:hover .tile__media > img { transform: scale(1.03); }
-}
-
-@media (prefers-reduced-motion: reduce) { .team .tile:hover .tile__media > img { transform: none; } }
+.team .tile h3 { font: 600 13px/1.2 var(--font-mono); letter-spacing: .03em; text-transform: uppercase; color: var(--p-accent); }
+.team .person-name { margin: 0; font: 500 21px/1.2 var(--font-display); letter-spacing: -0.015em; color: var(--p-ink); }
+.team .tile .t-small { margin: 0; color: var(--p-ink); }
+@media (hover: hover) and (pointer: fine) { .team .tile__media > img { transition: transform 600ms ease; } .team .tile:hover .tile__media > img { transform: scale(1.03); } }
 </style>
 <link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/pinned-chapters/moment.css"></head>
 <body>
 <!-- type: software · WitHub (plataforma web da equipe TeamWit)
-     deal: hero triptych (re-dealt: film had no film file), nav nav-mega, close close-type, footer footer-dark,
-     rhythm surface-pairs, buttons tonal, mark initial (replaced by the client's own logo), grounds none
-     palette: the client's own colours from the pitch (navy #05324d, blue #0b6e99) through start.mjs brand
+     direction: the client's Dribbble reference (white ground, centred headline, dark and outline pills,
+     the product on concentric arcs with pastel cards floating round it, a strip of names under the hero).
+     hero hero--centred (chosen by the brief's reference, not dealt), nav nav-centre, close close-type,
+     footer footer-dark, buttons pill, radius round, mark: the client's own logo
      type: Space Grotesk + Inter, the pitch's own faces (the brief asks for them)
      moments: pinned-chapters in #como-funciona -->
 
-<header class="nav" data-m-nav="1">
+<header class="nav nav--centre" data-m-nav="1">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
     <a class="nav__logo" href="#top" aria-label="WitHub, início"><img src="img/logo.png" alt="" width="28" height="28"><span class="nav__name">WitHub</span></a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item">
-        <a class="nav__link" href="#plataforma">Plataforma <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><button class="nav__expand" type="button" aria-label="Show Plataforma links" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">O fluxo</p>
-              <a href="#como-funciona">Publicar<span>O estudante cadastra o projeto</span></a>
-              <a href="#como-funciona">Validar<span>O docente confirma a autoria</span></a>
-              <a href="#como-funciona">Encontrar<span>Recrutadores buscam por área</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">O contexto</p>
-              <a href="#mercado">Mercado<span>Dados do WEF 2025</span></a>
-              <a href="#diferencial">Diferencial<span>WitHub frente às alternativas</span></a>
-              <a href="#objetivos">Objetivos<span>Quem ganha com a plataforma</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="https://withub.example/">
-              <div class="panel"><img class="frame__img" src="img/app/validar.jpg" alt="Página de um projeto no WitHub com a licença emitida"></div>
-              <span class="t-card">Abrir a plataforma</span>
-              <span class="t-small muted">O MVP no ar, no navegador</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="nav__item"><a class="nav__link" href="#plataforma">Plataforma</a></div>
+      <div class="nav__item"><a class="nav__link" href="#como-funciona">Como funciona</a></div>
       <div class="nav__item"><a class="nav__link" href="#objetivos">Objetivos</a></div>
       <div class="nav__item"><a class="nav__link" href="#equipe">Equipe</a></div>
-      <div class="nav__item"><a class="nav__link" href="#contact">Contato</a></div>
     </nav>
     <div class="nav__actions">
+      <a class="nav__link" href="#contact">Contato</a>
       <!-- the platform's address: replace https://withub.example/ everywhere with WitHub's real link -->
       <a class="btn btn--primary" href="https://withub.example/">Acessar o WitHub</a>
     </div>
@@ -248,83 +230,51 @@ p.eyebrow::after { content: ""; width: 24px; height: 2px; background: currentCol
 </header>
 
 <main id="top">
-  <section class="hero hero--triptych is-still is-entered" data-enter="" aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="span-3">
-        <h1 id="hero-h">Portfólio <em>validado</em> do estudante</h1>
-        <p class="hero__lead">Estudantes publicam projetos, docentes validam a autoria com certificado por QR Code e recrutadores encontram talentos por competência. Projeto do INTEGRA SENAI 2026, feito no SENAI CIMATEC.</p>
+  <section class="hero hero--centred is-still is-entered" data-enter="" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <span class="hero-badge"><b>INTEGRA 2026</b>Feito no SENAI CIMATEC</span>
+        <h1 id="hero-h">Projetos estudantis que viram prova de competência</h1>
+        <p class="hero__lead">Estudantes publicam projetos, docentes validam a autoria com certificado por QR Code e recrutadores encontram talentos por competência.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://withub.example/">Acessar o WitHub</a><a class="btn btn--secondary" href="#como-funciona">Ver como funciona</a></div>
       </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="Telas do WitHub: o formulário de novo projeto, a página de um projeto validado com sua licença e o painel de indicadores do mentor" data-ui-pause-host="">
-        <div class="ly-collage__set is-on" aria-hidden="false">
-          <div class="ly-piece" style="left: 4%; top: 6%; width: 74%; height: 54%"><img src="img/app/publicar.jpg" alt="" fetchpriority="high"></div>
-          <div class="ly-piece pc-tags" style="left: 8%; top: 66%; width: 50%">
-            <span>Categoria STEAM</span>
-            <div><span>Science</span><span>Technology</span><span class="on">Engineering</span><span>Arts</span></div>
-            <small>Privado até o aval do mentor</small>
-          </div>
-          <div class="ly-piece pc-who" style="left: 54%; top: 68%; width: 42%">
-            <img src="img/team/luis.png" alt="">
-            <span><b>Projeto enviado</b><small>Aguardando avaliação</small></span>
-          </div>
+      <div class="wl-stage" role="img" aria-label="A página de um projeto validado no WitHub, com cards da categoria STEAM, das avaliações do mentor e da licença emitida com QR Code">
+        <div class="wl-win" aria-hidden="true">
+          <div class="wl-win__bar"><i></i><i></i><i></i></div>
+          <img src="img/app/validar.jpg" alt="" width="1280" height="640" fetchpriority="high">
         </div>
-        <div class="ly-collage__set" aria-hidden="true" inert="">
-          <div class="ly-piece" style="left: 4%; top: 6%; width: 70%; height: 52%"><img src="img/app/validar.jpg" alt=""></div>
-          <div class="ly-piece pc-lic" style="left: 44%; top: 54%; width: 52%">
-            <b>Licença do projeto</b>
-            <code>WH-2026-GS4AJC</code>
-            <small>Autoria validada pelo docente</small>
-          </div>
-          <div class="ly-piece pc-qr" style="left: 10%; top: 64%; width: 26%">
-            <svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#05324d" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h1v2H8zM10 7h2v1h-2zM0 8h2v1H0zM3 8h3v1H3zM7 9h3v1H7zM12 9h2v2h-2zM15 8h2v1h-2zM18 8h3v1h-3zM1 10h2v2H1zM5 11h2v1H5zM9 11h2v2H9zM16 10h2v2h-2zM19 11h2v1h-2zM0 13h3v1H0zM6 13h2v1H6zM12 12h3v1h-3zM8 14h2v2H8zM11 15h3v1h-3zM15 14h2v2h-2zM18 13h3v2h-3zM9 17h3v1H9zM13 17h1v4h-1zM16 17h2v2h-2zM19 16h2v1h-2zM8 19h3v2H8zM15 19h2v2h-2zM19 18h2v3h-2z"></path></svg>
-            <span>Verificar</span>
-          </div>
+        <div class="wl-f wl-f--shot pa-card" aria-hidden="true"><img src="img/app/publicar.jpg" alt=""><span>Novo projeto</span></div>
+        <div class="wl-f wl-f--chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2l2 4.3 4.6.5-3.4 3.1 1 4.6L8 11.4l-4.2 2.3 1-4.6L1.4 6l4.6-.5z"></path></svg>Validado pelo docente</div>
+        <div class="wl-f wl-f--stat pa-card" aria-hidden="true">
+          <svg viewBox="0 0 46 34"><rect x="0" y="20" width="8" height="14" rx="2" fill="currentColor"></rect><rect x="12" y="12" width="8" height="22" rx="2" fill="currentColor"></rect><rect x="24" y="16" width="8" height="18" rx="2" fill="currentColor"></rect><rect x="36" y="2" width="8" height="32" rx="2" fill="currentColor"></rect></svg>
+          <small>Engineering · STEAM</small><b>5 áreas</b>
         </div>
-        <div class="ly-collage__set" aria-hidden="true" inert="">
-          <div class="ly-piece" style="left: 4%; top: 6%; width: 76%; height: 54%"><img src="img/app/indicadores.jpg" alt=""></div>
-          <div class="ly-piece pc-tags" style="left: 6%; top: 66%; width: 48%">
-            <span>Buscar por competência</span>
-            <div><span>Technology</span><span class="on">Engineering</span><span>Mathematics</span></div>
-            <small>Só projetos validados</small>
-          </div>
-          <div class="ly-piece pc-who" style="left: 58%; top: 68%; width: 38%">
-            <img src="img/team/yuri.png" alt="">
-            <span><b>3 avaliações</b><small>Tempo médio: 30 min</small></span>
-          </div>
+        <div class="wl-f wl-f--ok pa-card" aria-hidden="true"><b>3<small>avaliações</small></b><span>Tempo médio de resposta</span><em>30 min</em></div>
+        <div class="wl-f wl-f--lic pa-card" aria-hidden="true">
+          <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#0c1c26" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h1v2H8zM10 7h2v1h-2zM0 8h2v1H0zM3 8h3v1H3zM7 9h3v1H7zM12 9h2v2h-2zM15 8h2v1h-2zM18 8h3v1h-3zM1 10h2v2H1zM5 11h2v1H5zM9 11h2v2H9zM16 10h2v2h-2zM19 11h2v1h-2zM0 13h3v1H0zM6 13h2v1H6zM12 12h3v1h-3zM8 14h2v2H8zM11 15h3v1h-3zM15 14h2v2h-2zM18 13h3v2h-3zM9 17h3v1H9zM13 17h1v4h-1zM16 17h2v2h-2zM19 16h2v1h-2zM8 19h3v2H8zM15 19h2v2h-2zM19 18h2v3h-2z"></path></svg>
+          <span><code>WH-2026-GS4AJC</code><small>Licença emitida</small></span>
         </div>
-      <button type="button" class="ui-pause loop-pause" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"></rect><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"></rect></svg></button></div>
-      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="https://withub.example/">Acessar o WitHub</a></div>
+      </div>
+      <div class="wl-strip" aria-label="As cinco áreas STEAM do WitHub"><span>Science</span><span>Technology</span><span>Engineering</span><span>Arts</span><span>Mathematics</span></div>
     </div></div>
   </section>
 
   <section class="section" id="mercado" aria-labelledby="mercado-h">
     <div class="wrap grid grid--top">
       <div class="span-5">
-        <p class="eyebrow">01 · Mercado</p>
+        <p class="eyebrow">Mercado</p>
         <h2 id="mercado-h">Projetos bons somem depois da feira</h2>
         <p class="t-lead">Os projetos de disciplinas e mostras ficam em computadores pessoais, drives e repositórios soltos. Na hora do estágio, o estudante não tem como provar o que sabe fazer. E o mercado pede exatamente essa prova.</p>
-        <div class="mkt-figs">
-          <div><p class="t-stat">63%</p><p class="t-small">dos empregadores apontam a lacuna de competências como a principal barreira à transformação dos negócios.</p></div>
-          <div><p class="t-stat">81%</p><p class="t-small">pretendem priorizar a experiência demonstrada na contratação, mais do que o diploma.</p></div>
-        </div>
-        <p class="t-small muted mkt-src">Fonte: Fórum Econômico Mundial, Future of Jobs Report 2025.</p>
+        <p class="t-small muted mkt-src">Fonte dos dados: Fórum Econômico Mundial, Future of Jobs Report 2025.</p>
       </div>
-      <div class="frame frame--split frame--lit span-6 start-7" style="aspect-ratio: 5 / 4">
-        <div class="stage stage--fade-br">
-          <div class="at-rise to-edge" style="--w: 440px; --ay: 56px">
-            <div class="ui cert" role="img" aria-label="Certificado de um projeto validado no WitHub, com licença WH-2026-GS4AJC e QR Code de verificação">
-              <div class="cert__head"><span>Projeto validado</span><em>Engineering</em></div>
-              <p class="cert__title">Robô seguidor de linha com visão computacional</p>
-              <dl>
-                <dt>Autor</dt><dd>Estudante do curso técnico</dd>
-                <dt>Validado por</dt><dd>Docente orientador</dd>
-                <dt>Categoria</dt><dd>Engineering (STEAM)</dd>
-              </dl>
-              <div class="cert__foot">
-                <svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#05324d" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h1v2H8zM10 7h2v1h-2zM0 8h2v1H0zM3 8h3v1H3zM7 9h3v1H7zM12 9h2v2h-2zM15 8h2v1h-2zM18 8h3v1h-3zM1 10h2v2H1zM5 11h2v1H5zM9 11h2v2H9zM16 10h2v2h-2zM19 11h2v1h-2zM0 13h3v1H0zM6 13h2v1H6zM12 12h3v1h-3zM8 14h2v2H8zM11 15h3v1h-3zM15 14h2v2h-2zM18 13h3v2h-3zM9 17h3v1H9zM13 17h1v4h-1zM16 17h2v2h-2zM19 16h2v1h-2zM8 19h3v2H8zM15 19h2v2h-2zM19 18h2v3h-2z"></path></svg>
-                <span><code>WH-2026-GS4AJC</code><small>Aponte a câmera para conferir a autoria</small></span>
-              </div>
-            </div>
-          </div>
+      <div class="mkt-cards span-6 start-7">
+        <div class="mkt-card mkt-card--y pa-card">
+          <svg viewBox="0 0 240 120" role="img" aria-label="Barra destacada em 63 de 100"><g fill="currentColor"><rect x="0" y="70" width="30" height="50" rx="6" opacity=".25"></rect><rect x="42" y="50" width="30" height="70" rx="6" opacity=".25"></rect><rect x="84" y="60" width="30" height="60" rx="6" opacity=".25"></rect><rect x="126" y="44" width="30" height="76" rx="6"></rect><rect x="168" y="66" width="30" height="54" rx="6" opacity=".25"></rect><rect x="210" y="56" width="30" height="64" rx="6" opacity=".25"></rect></g></svg>
+          <div><p class="t-stat">63%</p><p>dos empregadores apontam a lacuna de competências como a principal barreira à transformação dos negócios.</p></div>
+        </div>
+        <div class="mkt-card mkt-card--g pa-card">
+          <svg viewBox="0 0 240 120" role="img" aria-label="Arco preenchido em 81 de 100"><circle cx="120" cy="110" r="90" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="18" stroke-dasharray="283 600" transform="rotate(180 120 110)"></circle><circle cx="120" cy="110" r="90" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-dasharray="229 600" transform="rotate(180 120 110)"></circle></svg>
+          <div><p class="t-stat">81%</p><p>pretendem priorizar a experiência demonstrada na contratação, mais do que o diploma.</p></div>
         </div>
       </div>
     </div>
@@ -333,15 +283,19 @@ p.eyebrow::after { content: ""; width: 24px; height: 2px; background: currentCol
   <section class="section" id="plataforma" aria-labelledby="plataforma-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="span-5"><p class="eyebrow">02 · Plataforma</p><h2 id="plataforma-h">O projeto ganha página, licença e aval do docente</h2></div>
+        <div class="span-5"><h2 id="plataforma-h">O projeto ganha página, licença e aval do docente</h2></div>
         <div class="span-6 start-7">
           <p class="t-lead">No WitHub cada projeto tem descrição, tecnologias, imagens e link do código. O docente aprova, a plataforma emite a licença e só então o projeto vai ao feed público.</p>
           <p><a class="link" href="https://withub.example/">Ver a plataforma no ar</a></p>
         </div>
       </div>
-      <div class="ui app-shot fill" role="img" aria-label="A página do projeto Robô seguidor de linha no portal do mentor, com a licença WH-2026-GS4AJC ao lado">
-        <div class="app-shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="img/app/validar.jpg" alt="" loading="eager" width="1280" height="640">
+      <div class="app-stage fill">
+        <div class="ui app-shot" role="img" aria-label="A página do projeto Robô seguidor de linha no portal do mentor, com a licença WH-2026-GS4AJC ao lado" style="height: 100%">
+          <div class="app-shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="img/app/validar.jpg" alt="" loading="eager" width="1280" height="640">
+        </div>
+        <div class="app-note app-note--a pa-card" aria-hidden="true"><i></i>Aprovado pelo mentor</div>
+        <div class="app-note app-note--b pa-card" aria-hidden="true"><i></i>Licença WH-2026-GS4AJC</div>
       </div>
     </div>
   </section>
@@ -349,7 +303,7 @@ p.eyebrow::after { content: ""; width: 24px; height: 2px; background: currentCol
   <section class="section is-live" id="como-funciona" style="--h: 2; --hm: 2; --mo-hold: 1;" data-moment="pinned-chapters" aria-labelledby="como-h" data-moment-mounted="1">
     <div class="wrap mo-pc__grid" data-edge-free="">
       <div class="mo-pc__text">
-        <p class="eyebrow">03 · Como funciona</p>
+        <p class="eyebrow">Como funciona</p>
         <h2 id="como-h">Como o WitHub funciona, em três etapas</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
@@ -378,20 +332,19 @@ p.eyebrow::after { content: ""; width: 24px; height: 2px; background: currentCol
     </div>
   </section>
 
-  <section class="section ground-surface" id="objetivos" aria-labelledby="objetivos-h">
+  <section class="section" id="objetivos" aria-labelledby="objetivos-h">
     <div class="wrap grid grid--top">
-      <div class="span-5">
-        <p class="eyebrow">04 · Objetivos</p>
+      <div class="span-6">
         <h2 id="objetivos-h">Nosso objetivo: valorizar o projeto estudantil no mercado</h2>
         <p class="t-lead">Transformar trabalho acadêmico em evidência confiável para o primeiro emprego. O público que o WitHub quer abranger:</p>
-        <ul class="rows aud">
-          <li><span class="rows__name">Estudantes<small>Reúnem e comprovam o que já construíram, com um portfólio compartilhável por link.</small></span></li>
-          <li><span class="rows__name">Docentes<small>Validam a autoria de cada projeto com certificado por QR Code.</small></span></li>
-          <li><span class="rows__name">Instituições<small>Preservam o acervo técnico e acompanham a empregabilidade dos egressos.</small></span></li>
-          <li><span class="rows__name">Recrutadores<small>Buscam talentos por área, tecnologia e competência demonstrada.</small></span></li>
+        <ul class="aud">
+          <li><svg class="aud__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg><b>Estudantes</b><span>Reúnem e comprovam o que já construíram, com um portfólio compartilhável por link.</span></li>
+          <li><svg class="aud__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 2.2 3.2-.4.6 3.2 2.8 1.6-1.4 2.9 1.4 2.9-2.8 1.6-.6 3.2-3.2-.4L12 22l-2.4-2.2-3.2.4-.6-3.2-2.8-1.6 1.4-2.9-1.4-2.9 2.8-1.6.6-3.2 3.2.4z"></path><path d="m9 12 2 2 4-4"></path></svg><b>Docentes</b><span>Validam a autoria de cada projeto com certificado por QR Code.</span></li>
+          <li><svg class="aud__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V9l7-5 7 5v12"></path><path d="M9 21v-6h6v6"></path></svg><b>Instituições</b><span>Preservam o acervo técnico e acompanham a empregabilidade dos egressos.</span></li>
+          <li><svg class="aud__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg><b>Recrutadores</b><span>Buscam talentos por área, tecnologia e competência demonstrada.</span></li>
         </ul>
       </div>
-      <div class="frame frame--split span-6 start-7">
+      <div class="frame frame--split span-6 start-7" style="align-self: stretch">
         <img class="frame__img" src="img/app/indicadores.jpg" alt="Indicadores do portal do mentor: projetos acompanhados, mentorias ativas, aprovações e histórico de avaliações" loading="eager" style="object-position: 0 0">
       </div>
     </div>
@@ -400,16 +353,15 @@ p.eyebrow::after { content: ""; width: 24px; height: 2px; background: currentCol
   <section class="section" id="diferencial" aria-labelledby="diferencial-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">05 · Diferencial</p>
         <h2 id="diferencial-h">Nenhuma alternativa reúne tudo isso. <span class="muted">O WitHub frente ao GitHub, ao LinkedIn e aos repositórios institucionais.</span></h2>
       </div>
       <div class="cmp" role="table" aria-label="Comparação do WitHub com GitHub, LinkedIn e repositório institucional">
         <div class="cmp__row cmp__row--head" role="row"><span role="columnheader">Critério</span><span role="columnheader"><img class="ic ic-40 ic-ink" src="assets/icons/github.svg" alt="Logo do GitHub" width="28" height="28">GitHub</span><span role="columnheader"><img class="ic ic-40" src="assets/icons/linkedin.svg" alt="Logo do LinkedIn" width="28" height="28">LinkedIn</span><span role="columnheader">Repositório institucional</span><span role="columnheader" class="is-us"><img src="img/logo.png" alt="Logo do WitHub" width="28" height="28">WitHub</span></div>
-        <div class="cmp__row" role="row"><span role="rowheader">Foco em projetos do ensino técnico</span><span role="cell" data-col="GitHub" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="LinkedIn" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="Repositório" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="WitHub" class="is-us"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Sim</span></div>
-        <div class="cmp__row" role="row"><span role="rowheader">Validação da autoria por docente</span><span role="cell" data-col="GitHub" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="LinkedIn" class="no">Endosso de contatos</span><span role="cell" data-col="Repositório">Depósito institucional</span><span role="cell" data-col="WitHub" class="is-us"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Sim, por projeto</span></div>
-        <div class="cmp__row" role="row"><span role="rowheader">Busca por competência</span><span role="cell" data-col="GitHub">Parcial</span><span role="cell" data-col="LinkedIn">Recurso pago</span><span role="cell" data-col="Repositório" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="WitHub" class="is-us"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Sim</span></div>
-        <div class="cmp__row" role="row"><span role="rowheader">Conexão com recrutadores</span><span role="cell" data-col="GitHub">Parcial</span><span role="cell" data-col="LinkedIn">Sim</span><span role="cell" data-col="Repositório" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="WitHub" class="is-us"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Sim</span></div>
-        <div class="cmp__row" role="row"><span role="rowheader">Indicadores para a instituição</span><span role="cell" data-col="GitHub" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="LinkedIn" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="Repositório" class="no"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>Não</span><span role="cell" data-col="WitHub" class="is-us"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Sim</span></div>
+        <div class="cmp__row" role="row"><span role="rowheader">Foco em projetos do ensino técnico</span><span role="cell" data-col="GitHub" class="no">Não</span><span role="cell" data-col="LinkedIn" class="no">Não</span><span role="cell" data-col="Repositório" class="no">Não</span><span role="cell" data-col="WitHub" class="is-us">Sim</span></div>
+        <div class="cmp__row" role="row"><span role="rowheader">Validação da autoria por docente</span><span role="cell" data-col="GitHub" class="no">Não</span><span role="cell" data-col="LinkedIn" class="no">Endosso de contatos</span><span role="cell" data-col="Repositório">Depósito institucional</span><span role="cell" data-col="WitHub" class="is-us">Sim, por projeto</span></div>
+        <div class="cmp__row" role="row"><span role="rowheader">Busca por competência</span><span role="cell" data-col="GitHub">Parcial</span><span role="cell" data-col="LinkedIn">Recurso pago</span><span role="cell" data-col="Repositório" class="no">Não</span><span role="cell" data-col="WitHub" class="is-us">Sim</span></div>
+        <div class="cmp__row" role="row"><span role="rowheader">Conexão com recrutadores</span><span role="cell" data-col="GitHub">Parcial</span><span role="cell" data-col="LinkedIn">Sim</span><span role="cell" data-col="Repositório" class="no">Não</span><span role="cell" data-col="WitHub" class="is-us">Sim</span></div>
+        <div class="cmp__row" role="row"><span role="rowheader">Indicadores para a instituição</span><span role="cell" data-col="GitHub" class="no">Não</span><span role="cell" data-col="LinkedIn" class="no">Não</span><span role="cell" data-col="Repositório" class="no">Não</span><span role="cell" data-col="WitHub" class="is-us">Sim</span></div>
       </div>
       <p class="t-small muted cmp-src">Fonte: benchmarking da equipe TeamWit (Template 4, INTEGRA SENAI 2026).</p>
     </div>
@@ -418,7 +370,6 @@ p.eyebrow::after { content: ""; width: 24px; height: 2px; background: currentCol
   <section class="section team" id="equipe" aria-labelledby="equipe-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">06 · Equipe</p>
         <h2 id="equipe-h">A equipe TeamWit</h2>
         <p>Quatro estudantes do curso técnico em Desenvolvimento de Sistemas do SENAI CIMATEC, turma 99221.</p>
       </div>

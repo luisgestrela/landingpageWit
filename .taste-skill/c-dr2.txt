@@ -1,0 +1,192 @@
+consistency  C:\Users\Luis Gustavo\Desktop\WITHUB\wit-landingpage\index.html
+--quick: not checked: scroll-linked (stepping), scroll-reveal (the reveal walk; IntersectionObserver reveals are read), hover-spill, hidden-visual, loop-pause, forms, reduced-motion, the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion), hover-move. Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs
+
+1440x900  11 screens, 1 held section  3 FAIL  24 WARN
+  FAIL no-visual       section#diferencial  "Nenhuma alternativa reúne tudo isso. O W"
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-18-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout     section#equipe > div.wrap > div.grid  "BACK-END DO WITHUB Luis Gustavo Dantas E"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1440-20-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  WARN empty-visual    section#como-funciona > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(1)  "publicar.jpg"
+       the picture publicar.jpg has loaded but stays at opacity 0.00 once the page is scrolled through, still 1.1 s after it is brought to the middle of the screen: its frame shows only its ground (a reveal that never fires) (inside a held section or scroll scene, whose motion --quick does not check)  [1440-15-empty-visual.jpg]
+       fix: show the picture at rest: reveal it with a threshold the frame can reach (0.1-0.2), or not at all
+  WARN empty-visual    section#como-funciona > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(2)  "indicadores.jpg"
+       the picture indicadores.jpg has loaded but stays at opacity 0.00 once the page is scrolled through, still 1.1 s after it is brought to the middle of the screen: its frame shows only its ground (a reveal that never fires) (inside a held section or scroll scene, whose motion --quick does not check)  [1440-16-empty-visual.jpg]
+       fix: show the picture at rest: reveal it with a threshold the frame can reach (0.1-0.2), or not at all
+  WARN placeholder     header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Acessar o WitHub"
+       4 links go to a stand-in address (https://withub.example/)  [1440-01-placeholder.jpg]
+       fix: put in the real address, domain and number before the page ships
+  WARN scroll-reveal   section#como-funciona  "COMO FUNCIONA Como o WitHub funciona, em"
+       starts "border-left-color" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-13-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN pinned          section#como-funciona > div.wrap.mo-pc__grid  "COMO FUNCIONA Como o WitHub funciona, em"
+       held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [1440-21-pinned.jpg]
+       fix: let the section scroll with the page
+  WARN no-visual       section#mercado  "Projetos bons somem depois da feira"
+       pictures, effects and mocks cover 15% of this section; a feature section needs a visual (about 25% or more)  [1440-10-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN cta             section#como-funciona  "Como o WitHub funciona, em três etapas"
+       a section over 1.5 screens long with no link or button in it  [1440-14-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN copy-buttons    header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Acessar o WitHub"
+       "Acessar o WitHub" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: "Ver como funciona")  [1440-02-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN centre-axis     div.hero-text > div.hero__c > span.hero-badge > b  "INTEGRA 2026"
+       centred text 88px left of the middle of its box (628px against 716px)  [1440-03-centre-axis.jpg]
+       fix: centre the block on its container (margin-inline: auto), or set it on the left grid
+  WARN section-gaps    main#top > section.hero.hero--centred / section#mercado
+       181px between these sections, -36% against the median 284px  [1440-11-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#mercado / section#plataforma
+       435px between these sections, +53% against the median 284px  [1440-22-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN links           header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.nav__link  "Contato"
+       "Contato" goes to #contact, in the footer  [1440-04-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN photo-set       section#objetivos > div.wrap.grid > div.frame.frame--split > img.frame__img  "indicadores.jpg"
+       6 photographs in more than one look: lightness from 0.49 to 0.93; saturation from 0.10 to 0.54; warm and cool photographs mixed (b* -7 to +7); the odd one out is indicadores.jpg  [1440-17-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN nav-labels      header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo  "WitHub"
+       "WitHub" opens a section headed "Projetos estudantis que viram prova de competência"  [1440-05-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link  "Plataforma"
+       "Plataforma" opens a section headed "O projeto ganha página, licença e aval do docente"  [1440-06-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.nav__link  "Contato"
+       "Contato" opens a section headed "Acesse o WitHub e publique seu projeto"  [1440-07-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN label-centre    header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Acessar o WitHub"
+       its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: "Acessar o WitHub")  [1440-08-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  WARN copy-length     h2#diferencial-h  "Nenhuma alternativa reúne tudo isso. O W"
+       a section heading of 16 words on 4 lines at 48px: a paragraph set in display type  [1440-19-copy-length.jpg]
+       fix: cut the heading to one short line (2 to 12 words) and move the rest into the text under it
+  WARN nav-current     header.nav.nav--centre
+       the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-12-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN button-contrast div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary  "Ver como funciona"
+       the button "Ver como funciona" (#e9eaec) stands only 1.06:1 off the ground around it: it reads as part of the ground, or as switched off  [1440-09-button-contrast.jpg]
+       fix: give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink
+  WARN skip-link       header.nav.nav--centre > div.wrap.nav__bar > a.skip-link:nth-of-type(1)  "Pular para o conteúdo"
+       the first Tab stop is "Pular para o conteúdo", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN action-repeat   header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2)  "acessar o withub"
+       "acessar o withub" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-23-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+  WARN section-air     section#mercado  "Mercado Projetos bons somem depois da fe"
+       the content fills 51.1% of the section's height (460 of 900px): 55% or more (40% WARN) (SR-3)  [1440-rhythm-02-section-air.jpg]
+       fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+  FAIL container-edges div.wrap > div.hero-text > div.wl-stage > div.wl-win
+       a box over half the container wide runs 360-1080px, not on the container's lines at 80-1360px (SR-6)  [1440-rhythm-01-container-edges.jpg]
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  WARN container-edges div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1)  "1. O estudante publica Cadastra o projet"
+       5 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "2. O docente valida Confirma a a", "3. O recrutador encontra Busca p", "Mercado") (it is in a scroll scene: told as a WARN) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+
+390x844  13 screens  4 FAIL  12 WARN
+  FAIL no-visual       section#mercado  "Projetos bons somem depois da feira"
+       pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)  [390-05-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       section#diferencial  "Nenhuma alternativa reúne tudo isso. O W"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-13-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout     section#equipe > div.wrap > div.grid  "BACK-END DO WITHUB Luis Gustavo Dantas E"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [390-14-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL heading-scale   div.mkt-cards.span-6 > div.mkt-card.mkt-card--y > div > p.t-stat  "63%"
+       the figure "63%" is set at 34px, larger than the section headings (h2 30px); 1 more like it  [390-06-heading-scale.jpg]
+       fix: set figures at the h2 size or under: a stat reads as data, not as the heading
+  WARN nav             header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle
+       the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge  [390-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN no-visual       section#objetivos  "Nosso objetivo: valorizar o projeto estu"
+       pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)  [390-09-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN cta             section#como-funciona  "Como o WitHub funciona, em três etapas"
+       a section over 1.5 screens long with no link or button in it  [390-08-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN cta             section#objetivos  "Nosso objetivo: valorizar o projeto estu"
+       a section over 1.5 screens long with no link or button in it  [390-10-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN centre-axis     div.hero-text > div.hero__c > span.hero-badge > b  "INTEGRA 2026"
+       centred text 88px left of the middle of its box (103px against 191px)  [390-02-centre-axis.jpg]
+       fix: centre the block on its container (margin-inline: auto), or set it on the left grid
+  WARN section-gaps    section#equipe / footer#contact
+       uneven space at the edge of a band: 50px outside its edge, 93px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-16-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN proximity       section#equipe > div.wrap > div.grid  "BACK-END DO WITHUB Luis Gustavo Dantas E"
+       the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below  [390-15-proximity.jpg]
+       fix: set the gap between rows at twice the gap between a picture and its caption or more
+  WARN photo-set       section#objetivos > div.wrap.grid > div.frame.frame--split > img.frame__img  "indicadores.jpg"
+       6 photographs in more than one look: lightness from 0.47 to 0.92; saturation from 0.14 to 0.53; warm and cool photographs mixed (b* -8 to +7); the odd one out is indicadores.jpg  [390-11-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN label-centre    header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Acessar o WitHub"
+       its label sits 18px off-centre (13px of room at the left, 31px at the right)  [390-03-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  WARN photo-repeat    section#objetivos > div.wrap.grid > div.frame.frame--split > img.frame__img  "indicadores.jpg"
+       the photograph indicadores.jpg is shown 2 times on the page: a picture the visitor has already seen  [390-12-photo-repeat.jpg]
+       fix: show each photograph once: a different picture of what this section names, or none
+  WARN button-contrast div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary  "Ver como funciona"
+       the button "Ver como funciona" (#e9eaec) stands only 1.20:1 off the ground around it: it reads as part of the ground, or as switched off  [390-04-button-contrast.jpg]
+       fix: give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink
+  WARN grounds         section#mercado > div.wrap.grid > div.mkt-cards.span-6 > div.mkt-card.mkt-card--y  "63% dos empregadores apontam a lacuna de"
+       4 flat grounds across the page (#ffffff section x7, #ffe6a0 band, #cdf3cf band, #0c1c26 footer): three at most (the base, a surface, an inverse)  [390-07-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  WARN empty-visual           PASS hero-fill              PASS flush                  
+  WARN placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            WARN nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  SKIP hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                SKIP scroll-linked          
+  WARN scroll-reveal          WARN pinned                 SKIP loop-pause             
+  SKIP reduced-motion         PASS hidden-content         PASS webgl                  
+  FAIL no-visual              PASS text-only              PASS card-visual            
+  SKIP hidden-visual          PASS card-family            FAIL card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  WARN cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              PASS copy-headings          WARN copy-buttons           
+  PASS copy-actions           FAIL heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             WARN centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            WARN section-gaps           WARN proximity              
+  PASS hole                   WARN links                  SKIP forms                  
+  PASS photo-upscale          WARN photo-set              PASS photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          WARN label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           WARN copy-length            WARN nav-current            
+  PASS progress-bar           WARN photo-repeat           WARN button-contrast        
+  PASS photo-print            WARN grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             SKIP hover                  SKIP hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            PASS section-height         
+  WARN section-air            PASS one-section            PASS one-heading            
+  FAIL container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  7 FAIL  36 WARN  (crops and report.json in C:\Users\Luis Gustavo\Desktop\WITHUB\wit-landingpage\.taste-skill\consistency)
