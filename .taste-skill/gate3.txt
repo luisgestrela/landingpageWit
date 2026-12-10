@@ -1,0 +1,11 @@
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 1 FAIL open
+  FAIL neighbour        #como-funciona section.section "Como o WitHub funciona, em três "  [390]
+       framed, 90px of #objetivos section.section.ground-surface "Nosso objetivo: valorizar o proj" shows
+       fix: keep the next section's heading and picture out of this screen
+  WAIVED no-visual section#diferencial "Nenhuma alternativa reúne tudo isso. O W": Comparison table from the team's benchmarking (sections.md allows one table section without a picture); its head row carries the real GitHub, LinkedIn and WitHub marks.
+  WAIVED card-layout section#equipe > div.wrap > div.grid "Back-end do WitHub Luis Gustavo Dantas E": people-row recipe: the four real team portraits the brief gives, one tile each; no other section repeats this layout.
+  WAIVED hero-lines section.hero h1: The h1 is final at 31 characters (Portfólio validado do estudante) and sits on 3 lines at 1440; the check fills it to 34.
+  34 WARN (not blocking), first: empty-visual section#como-funciona > div.wrap.mo-pc__; empty-visual section#como-funciona > div.wrap.mo-pc__; placeholder header.nav > div.wrap.nav__bar > div.nav; scroll-reveal section#como-funciona "Como o WitHub fun; pinned section#como-funciona > div.wrap.mo-pc__
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 1 (rounds used up)

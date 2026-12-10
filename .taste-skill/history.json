@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "gabarito",
+  "funnel",
+  "mona"
+ ],
+ "moments": [
+  {
+   "id": "giant-type-pass",
+   "at": "2026-12-10T16:45:32.274Z",
+   "seed": "1078de19"
+  },
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-10T16:46:02.371Z",
+   "seed": "e2aaada2"
+  }
+ ]
+}

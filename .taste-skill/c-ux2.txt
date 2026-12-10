@@ -1,0 +1,195 @@
+consistency  C:\Users\Luis Gustavo\Desktop\WITHUB\wit-landingpage\index.html
+--quick: not checked: scroll-linked (stepping), scroll-reveal (the reveal walk; IntersectionObserver reveals are read), hover-spill, hidden-visual, loop-pause, forms, reduced-motion, the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion), hover-move. Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs
+
+1440x900  11 screens, 1 held section  3 FAIL  26 WARN
+  FAIL no-visual       section#diferencial  "Nenhuma alternativa reúne tudo isso. O W"
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-16-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout     section#equipe > div.wrap > div.grid  "Back-end do WitHub Luis Gustavo Dantas E"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1440-18-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  WARN empty-visual    section#como-funciona > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(1)  "publicar.jpg"
+       the picture publicar.jpg has loaded but stays at opacity 0.00 once the page is scrolled through, still 1.1 s after it is brought to the middle of the screen: its frame shows only its ground (a reveal that never fires) (inside a held section or scroll scene, whose motion --quick does not check)  [1440-12-empty-visual.jpg]
+       fix: show the picture at rest: reveal it with a threshold the frame can reach (0.1-0.2), or not at all
+  WARN empty-visual    section#como-funciona > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(2)  "indicadores.jpg"
+       the picture indicadores.jpg has loaded but stays at opacity 0.00 once the page is scrolled through, still 1.1 s after it is brought to the middle of the screen: its frame shows only its ground (a reveal that never fires) (inside a held section or scroll scene, whose motion --quick does not check)  [1440-13-empty-visual.jpg]
+       fix: show the picture at rest: reveal it with a threshold the frame can reach (0.1-0.2), or not at all
+  WARN placeholder     header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Acessar o WitHub"
+       5 links go to a stand-in address (https://withub.example/)  [1440-01-placeholder.jpg]
+       fix: put in the real address, domain and number before the page ships
+  WARN scroll-reveal   section#como-funciona  "03 · COMO FUNCIONA Como o WitHub funcion"
+       starts "border-left-color" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-10-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN pinned          section#como-funciona > div.wrap.mo-pc__grid  "03 · COMO FUNCIONA Como o WitHub funcion"
+       held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [1440-20-pinned.jpg]
+       fix: let the section scroll with the page
+  WARN no-visual       section#mercado  "Projetos bons somem depois da feira"
+       pictures, effects and mocks cover 25% of this section; a feature section needs a visual (about 25% or more)  [1440-08-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN cta             section#como-funciona  "Como o WitHub funciona, em três etapas"
+       a section over 1.5 screens long with no link or button in it  [1440-11-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN copy-buttons    header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Acessar o WitHub"
+       "Acessar o WitHub" does not start with a verb (book, buy, try, start, get, see...)  [1440-02-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN section-gaps    section#como-funciona / section#objetivos
+       297px between these sections, +28% against the median 232px of gaps at a change of ground  [1440-14-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#diferencial / section#equipe
+       190px between these sections, -27% against the median 261px  [1440-19-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN links           div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link  "Contato"
+       "Contato" goes to #contact, in the footer  [1440-03-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN photo-set       section#objetivos > div.wrap.grid > div.frame.frame--split > img.frame__img  "indicadores.jpg"
+       6 photographs in more than one look: lightness from 0.49 to 0.93; saturation from 0.10 to 0.54; warm and cool photographs mixed (b* -7 to +7); the odd one out is indicadores.jpg  [1440-15-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN nav-labels      header.nav > div.wrap.nav__bar > a.nav__logo  "WitHub"
+       "WitHub" opens a section headed "Portfólio validado do estudante"  [1440-04-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link  "Plataforma"
+       "Plataforma" opens a section headed "O projeto ganha página, licença e aval do docente"  [1440-05-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1)  "PublicarO estudante cadastra o projeto"
+       "PublicarO estudante cadastra o projeto" opens a section headed "Como o WitHub funciona, em três etapas"
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2)  "ValidarO docente confirma a autoria"
+       "ValidarO docente confirma a autoria" opens a section headed "Como o WitHub funciona, em três etapas"
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(3)  "EncontrarRecrutadores buscam por área"
+       "EncontrarRecrutadores buscam por área" opens a section headed "Como o WitHub funciona, em três etapas"
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1)  "MercadoDados do WEF 2025"
+       "MercadoDados do WEF 2025" opens a section headed "Projetos bons somem depois da feira"
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link  "Contato"
+       "Contato" opens a section headed "Acesse o WitHub e publique seu projeto"  [1440-06-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1)  "PublicarO estudante cadastra o"
+       3 entries of one menu go to the same place (#como-funciona): "PublicarO estudante cadastra o", "ValidarO docente confirma a au", "EncontrarRecrutadores buscam p"
+       fix: give each menu entry its own target (its section, its tab, its page), or show fewer entries
+  WARN copy-length     h2#diferencial-h  "Nenhuma alternativa reúne tudo isso. O W"
+       a section heading of 16 words on 4 lines at 48px: a paragraph set in display type  [1440-17-copy-length.jpg]
+       fix: cut the heading to one short line (2 to 12 words) and move the rest into the text under it
+  WARN nav-current     header.nav
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-09-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN visual-caption  div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-qr > span  "Verificar"
+       a muted 13px line of 1 row sits 9px under the drawing (svg): it reads as a caption: "Verificar"; no caption or description under any image, render or visual (house rule)  [1440-07-visual-caption.jpg]
+       fix: take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line
+  WARN skip-link       header.nav > div.wrap.nav__bar > a.skip-link:nth-of-type(1)  "Pular para o conteúdo"
+       the first Tab stop is "Pular para o conteúdo", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN action-repeat   header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "acessar o withub"
+       "acessar o withub" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-21-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+  FAIL container-edges section#mercado > div.wrap.grid > div.span-5 > p.eyebrow  "01 · Mercado"
+       6 text blocks start on a left line at x 114, 34px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "02 · Plataforma", "03 · Como funciona", "04 · Objetivos") (SR-6)  [1440-rhythm-01-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  WARN container-edges div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1)  "1. O estudante publica Cadastra o projet"
+       3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "2. O docente valida Confirma a a", "3. O recrutador encontra Busca p") (it is in a scroll scene: told as a WARN) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+
+390x844  13 screens  2 FAIL  13 WARN
+  FAIL no-visual       section#diferencial  "Nenhuma alternativa reúne tudo isso. O W"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-12-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL card-layout     section#equipe > div.wrap > div.grid  "Back-end do WitHub Luis Gustavo Dantas E"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [390-13-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  WARN nav             header.nav > div.wrap.nav__bar > button.nav__toggle
+       the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge  [390-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN cut-text        div.at-rise.to-edge > div.ui.cert > dl > dd:nth-of-type(3)  "Engineering (STEAM)"
+       cut 6px at the bottom by the overflow of section#mercado > div.wrap.grid > div.frame.frame--split: a fragment run out through its panel's edge  [390-05-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN cta             section#como-funciona  "Como o WitHub funciona, em três etapas"
+       a section over 1.5 screens long with no link or button in it  [390-07-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    section#como-funciona / section#objetivos
+       uneven space at the edge of a band: 48px outside its edge, 94px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#objetivos / section#diferencial
+       uneven space at the edge of a band: 94px outside its edge, 48px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-09-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#equipe / footer#contact
+       uneven space at the edge of a band: 50px outside its edge, 93px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-14-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN proximity       section#equipe > div.wrap > div.grid  "Back-end do WitHub Luis Gustavo Dantas E"
+       the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below  [390-15-proximity.jpg]
+       fix: set the gap between rows at twice the gap between a picture and its caption or more
+  WARN proximity       section#mercado > div.wrap.grid > div.frame.frame--split  "01 · MERCADO Projetos bons somem depois "
+       stacked at this width, the visual starts 14px under the text and buttons above it ("01 · MERCADO Projetos bons som"): it reads glued to them  [390-06-proximity.jpg]
+       fix: give the stacked split the section's own gap between text and visual (40px or more on a phone)
+  WARN photo-set       section#objetivos > div.wrap.grid > div.frame.frame--split > img.frame__img  "indicadores.jpg"
+       7 photographs in more than one look: lightness from 0.49 to 0.93; saturation from 0.10 to 0.57; warm and cool photographs mixed (b* -9 to +7); the odd one out is indicadores.jpg  [390-10-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN photo-repeat    section#objetivos > div.wrap.grid > div.frame.frame--split > img.frame__img  "indicadores.jpg"
+       the photograph indicadores.jpg is shown 2 times on the page: a picture the visitor has already seen  [390-11-photo-repeat.jpg]
+       fix: show each photograph once: a different picture of what this section names, or none
+  WARN visual-caption  div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-lic > code  "WH-2026-GS4AJC"
+       a muted 13px line of 1 row sits 11px under the picture publicar.jpg: it reads as a caption: "WH-2026-GS4AJC"; no caption or description under any image, render or visual (house rule)  [390-02-visual-caption.jpg]
+       fix: take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line
+  WARN visual-caption  div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-lic > b  "Licença do projeto"
+       a muted 13px line of 1 row sits 0px under the picture validar.jpg: it reads as a caption: "Licença do projeto"; no caption or description under any image, render or visual (house rule)  [390-03-visual-caption.jpg]
+       fix: take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line
+  WARN visual-caption  div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc-lic > code  "WH-2026-GS4AJC"
+       a muted 13px line of 1 row sits 11px under the picture indicadores.jpg: it reads as a caption: "WH-2026-GS4AJC"; no caption or description under any image, render or visual (house rule)  [390-04-visual-caption.jpg]
+       fix: take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  WARN empty-visual           PASS hero-fill              PASS flush                  
+  WARN placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            WARN nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  SKIP hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                WARN cut-text               
+  PASS fold-cut               PASS marquee                SKIP scroll-linked          
+  WARN scroll-reveal          WARN pinned                 SKIP loop-pause             
+  SKIP reduced-motion         PASS hidden-content         PASS webgl                  
+  FAIL no-visual              PASS text-only              PASS card-visual            
+  SKIP hidden-visual          PASS card-family            FAIL card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  WARN cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              PASS copy-headings          WARN copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            WARN section-gaps           WARN proximity              
+  PASS hole                   WARN links                  SKIP forms                  
+  PASS photo-upscale          WARN photo-set              PASS photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           WARN copy-length            WARN nav-current            
+  PASS progress-bar           WARN photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             SKIP hover                  SKIP hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  WARN visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            PASS section-height         
+  PASS section-air            PASS one-section            PASS one-heading            
+  FAIL container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  5 FAIL  39 WARN  (crops and report.json in C:\Users\Luis Gustavo\Desktop\WITHUB\wit-landingpage\.taste-skill\consistency)

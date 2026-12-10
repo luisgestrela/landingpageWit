@@ -1,0 +1,43 @@
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: 12 FAIL open
+  FAIL off-viewport     header.nav > div.wrap.nav__bar "Pular para o conteúdo WitHub Acessar o W"  [320]
+       at 320px wide it runs 36px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport     div.cmp > div.cmp__row > span "Foco em projetos do ensino técnico"  [320]
+       at 320px wide it runs 12px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport     div.cmp > div.cmp__row > span.no "Não"  [320]
+       at 320px wide it runs 12px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport     div.cmp > div.cmp__row > span.is-us "Sim"  [320]
+       at 320px wide it runs 12px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport     div.cmp > div.cmp__row > span "Validação da autoria por docente"  [320]
+       at 320px wide it runs 60px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport     div.cmp > div.cmp__row > span.no "Endosso de contatos"  [320]
+       at 320px wide it runs 60px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport     div.cmp > div.cmp__row > span.is-us "Sim, por projeto"  [320]
+       at 320px wide it runs 60px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL off-viewport     div.cmp > div.cmp__row > span "Busca por competência"  [320]
+       at 320px wide it runs 15px past the screen's right edge (the page is 380px wide and scrolls sideways)
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+  FAIL edge-left        #mercado p.t-stat "81%"  [1440, 390]
+       starts at x 355.7; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #mercado p.t-small "pretendem priorizar a experiênci"  [1440, 390]
+       starts at x 355.7; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL hero-lines       section.hero h1  [1440]
+       the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most
+       fix: the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)
+  FAIL neighbour-ground #como-funciona section.section "Como o WitHub funciona, em três "  [390]
+       framed, 40px of #objetivos section.section.ground-surface "Nosso objetivo: valorizar o proj"'s ground shows
+       fix: end the ground with the section
+  WAIVED no-visual section#diferencial "Nenhuma alternativa reúne tudo isso. O W": Comparison table from the team's benchmarking (sections.md allows one table section without a picture); its head row carries the real GitHub, LinkedIn and WitHub marks.
+  WAIVED card-layout section#equipe > div.wrap > div.grid "Back-end do WitHub Luis Gustavo Dantas E": people-row recipe: the four real team portraits the brief gives, one tile each; no other section repeats this layout.
+  34 WARN (not blocking), first: empty-visual section#como-funciona > div.wrap.mo-pc__; empty-visual section#como-funciona > div.wrap.mo-pc__; placeholder header.nav > div.wrap.nav__bar > div.nav; scroll-reveal section#como-funciona "Como o WitHub fun; pinned section#como-funciona > div.wrap.mo-pc__
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 12 (round 1 of 3)
